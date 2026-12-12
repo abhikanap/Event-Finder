@@ -8,7 +8,7 @@ An assistant suggests outings based on review evidence, and a LangGraph agent ca
 asking you to confirm before it sends or books anything. Every action is logged, can be traced in MLflow, and is
 covered by scripted scenario tests and evals.**
 
-This is a vibe-coded teaching demo. The product spec is [Ideation.md](Ideation.md).
+This is a vibe-coded teaching demo. The product spec is [Ideation.md](docs/journey/ideation.md).
 
 > **Change from the spec:** Ideation.md proposes a Next.js + TypeScript app. This course demo uses **Python,
 > Streamlit and SQLite** instead, so learners can read the whole stack in one language. The rules sit in shared
@@ -192,13 +192,13 @@ scripts/                   dev.sh, run_all.sh, ui_check.py (headless Chrome)
 docs/                      agent guide + agent_workflow.html (build_agent_doc.py), architecture, data model,
                            observability, scenarios, evaluation, real-model mode
 Dockerfile, docker-compose.yml, render.yaml   container + Render blueprint (see DEPLOY.md)
-progress.md                how this demo was built by parallel agents, with status and findings
+docs/journey/              how this demo was built by parallel agents, with status and findings
 runs/                      local state, not committed: DB, logs, MLflow server, scenario runs
 ```
 
 Docs: [**agent**](docs/agent.md) · [agent workflow (HTML)](docs/agent_workflow.html) · [architecture](docs/architecture.md) · [data model](docs/data-model.md) ·
 [observability](docs/observability.md) · [scenarios](docs/scenarios.md) · [evaluation](docs/evaluation.md) ·
-[real-model mode](docs/llm-mode.md) · [deployment](DEPLOY.md) · [build progress](progress.md)
+[real-model mode](docs/llm-mode.md) · [deployment](DEPLOY.md) · [how it was built](docs/journey/README.md)
 
 ## Practices carried over from Kartify
 

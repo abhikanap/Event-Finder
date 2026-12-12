@@ -1,6 +1,6 @@
 # Architecture
 
-This is the [Ideation.md](../Ideation.md) system design, adapted for a Python course demo. The Next.js server
+This is the [Ideation.md](journey/ideation.md) system design, adapted for a Python course demo. The Next.js server
 becomes Streamlit pages that call shared Python modules. The language model becomes a deterministic mock
 responder (an optional Codex-subscription model can replace it). MLflow is added for tracing, and a LangGraph agent
 sits on top of the same modules.

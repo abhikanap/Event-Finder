@@ -1,6 +1,6 @@
 # 📈 Event Finder: build progress
 
-Companion to [Ideation.md](Ideation.md). This file tracks the parallel agent build: who owns what, what is running, what is pending, and what was verified. It is updated as each agent reports back.
+Companion to [Ideation.md](ideation.md). This file tracks the parallel agent build: who owns what, what is running, what is pending, and what was verified. It is updated as each agent reports back.
 
 _Last updated: 2026-12-12, 09:41 EST. **Rounds 1–3 are complete: 30 agents in total. The agentic layer is built, verified and documented.** App: http://localhost:8502 (Agent page) · MLflow: http://127.0.0.1:5056._
 
@@ -293,7 +293,7 @@ The eval **passes on the core cases**. With `--strict` it fails, because all thr
 
 **What the user asked for:** "implement the agentic part, and update the documentation thoroughly".
 
-**Design:** [docs/agent-design.md](docs/agent-design.md) is the binding contract. It covers:
+**Design:** [docs/agent-design.md](../agent-design.md) is the binding contract. It covers:
 - **The graph:** a LangGraph `StateGraph`. The nodes run input_guard → router → planner → tools → responder → verifier ⇄ reviser → fallback → output_guard → confirm_gate (human in the loop) → finalize.
 - **Interfaces:** 9 permission-checked tools, 8 intents, and the public API `AgentSession` / `run_turn` / `confirm_action` / `cancel_action`.
 - **Human in the loop:** `PendingAction`. Nothing is written until the user confirms, and a retried confirm can't create a duplicate.
@@ -618,3 +618,4 @@ The early entries use the real clock. While agents were running I wrote later en
 | — | 10:55 EST: published to the public repo https://github.com/abhikanap/Event-Finder (local copy: Repositories/Event-Finder; this is now the source of truth). Checks before pushing: gitleaks on the files, the staged set and the history found no leaks (the only hits were in the ignored `.venv`); no local paths or emails in tracked files. The deck shell is vendored in `tools/`. GitHub Actions CI added and green on the first run. No licence, matching Kartify. |
 | — | 11:48 EST: added the MIT licence (`LICENSE` and a README section) at the user's request and pushed it. |
 | — | 11:57 EST: removed course references (course name, week number, course folder path, a course helper link) from README, deck, tools and docs; rebuilt the deck; 415 tests pass. |
+| — | 12:03 EST: added docs/journey/ for learners: the spec (ideation.md) and this tracker moved here, prompts.md (every developer prompt and all 28 sub-agent briefs, local paths removed), and a README walkthrough of spec-driven development with exercises. Links updated; 415 tests pass. |

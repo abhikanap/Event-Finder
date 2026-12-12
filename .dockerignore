@@ -24,8 +24,6 @@ mlartifacts/
 tests/
 deck/
 docs/
-Ideation.md
-progress.md
 scripts/
 pytest.ini
 requirements-dev.txt
