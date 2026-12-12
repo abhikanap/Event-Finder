@@ -1,0 +1,12 @@
+# Container / Render image only (see DEPLOY.md). Same pins as requirements.txt, except MLflow:
+# the app is only an MLflow *client* (tracking.py: start_span, MlflowClient, log_feedback, MlflowExperimentLocation),
+# and mlflow-skinny 3.18.0 provides all of it (verified against an MLflow 3.18.0 server). The full mlflow wheel adds the
+# server, UI, SQLAlchemy/Alembic, Flask, scikit-learn/scipy, etc., which the app never imports.
+streamlit==1.68.0
+pandas==3.1.2
+pydeck==0.9.4
+mlflow-skinny==3.18.0
+# IANA time zones for zoneinfo("America/New_York"): slim Debian images may not ship /usr/share/zoneinfo.
+tzdata==2025.3
+langgraph==1.2.25
+langchain-core==1.9.1

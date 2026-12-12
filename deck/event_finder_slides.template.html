@@ -1,0 +1,376 @@
+<!--deck {"title": "Event Finder - a vibe-coded LLMOps demo", "brand": "EVENT FINDER · VIBE-CODE EXAMPLE", "meta": "Streamlit + SQLite · rules in code · mock assistant with citation checks · LangGraph agent with HITL · MLflow traces · scenarios · evals", "description": "A small NYC newcomer app built by vibe-coding, with the LLMOps habits from Kartify: logs, one trace per action, feedback, scenario suites and an assistant eval - with the real numbers of its runs."}-->
+
+<article class="slide" data-title="Event Finder" data-section="The product">
+<div class="hero">
+<canvas data-universe="hero" data-ring="Discover,Agent,Favorites,People,Meetups,Assistant,Store,SQLite,Logs,Traces,Scenarios,Eval" data-riders="6" aria-hidden="true"></canvas>
+<div class="kicker"><svg data-csig="globe"></svg>VIBE-CODE EXAMPLE</div>
+<h1>Event Finder: from "I just moved to Brooklyn" to a confirmed Saturday walk</h1>
+<p class="lede">A newcomer to New York finds a park, connects with someone who likes walking, proposes two times, and gets a <strong>confirmed meetup</strong> with RSVPs and a calendar file. An <strong>assistant</strong> suggests outings from review evidence, and a <strong>LangGraph agent</strong> plans and books in chat, but only after you <strong>confirm</strong>. Every click is <strong>logged and traced</strong>, and the behaviour is <strong>tested by scripted scenarios</strong>.</p>
+<div class="chips" data-stagger>
+<span class="chip"><svg data-csig="globe"></svg>Discover · list + map</span><span class="chip"><svg data-csig="key"></svg>Opt-in connections</span><span class="chip"><svg data-csig="state"></svg>Meetup state machine</span><span class="chip"><svg data-csig="docs"></svg>Cited recommendations</span><span class="chip"><svg data-csig="graph"></svg>LangGraph agent + HITL</span><span class="chip"><svg data-csig="trace"></svg>MLflow traces</span><span class="chip"><svg data-csig="grade"></svg>17 scenarios</span><span class="chip"><svg data-csig="chart"></svg>Quality eval</span>
+</div>
+<p class="small" style="margin-top:22px;color:#bad0e3">Repo <code>abhikanap/Event-Finder</code> · Python 3.12, Streamlit, SQLite, optional MLflow · scenario suite <b>{{SC_PASSED}}</b> · assistant eval <b>{{EVAL_HEADLINE}}</b> · agent <b>{{AGENT_HEADLINE}}</b></p>
+</div>
+</article>
+
+<article class="slide" data-title="Problem & first use case" data-section="The product">
+<div class="kicker"><svg data-csig="report"></svg>THE SPEC · Ideation.md</div>
+<h1>Newcomers have plenty to do and nobody to do it with</h1>
+<div class="grid3" data-stagger>
+<div class="card"><h3><svg data-csig="globe"></svg>Who</h3><p>Adults new to NYC who want <b>friendship and small-group outings</b>, starting cheap. Discovery is designed for all five boroughs; Brooklyn is seeded most heavily.</p></div>
+<div class="card"><h3><svg data-csig="report"></svg>First use case</h3><p>Alex finds <i>Prospect Park stroll</i>, saves it, connects with Maya (both like walking), proposes <b>two Saturday times</b>, Maya votes, Alex confirms, Maya RSVPs and exports the <code>.ics</code>.</p></div>
+<div class="card"><h3><svg data-csig="grade"></svg>What "done" means</h3><p>A complete flow from finding a place to a confirmed meetup, with a <b>sourced recommendation</b> and a <b>private planning page</b> nobody else can open.</p></div>
+</div>
+<div class="stat"><div><b>{{N_LISTINGS}}</b><span>synthetic listings (parks, cafés, museums, events)</span></div><div><b>{{N_PEOPLE}}</b><span>demo people (alex, maya, jordan, sam, …)</span></div><div><b>{{N_REVIEWS}}</b><span>review records the assistant can cite</span></div><div><b>8</b><span>Streamlit pages (incl. Agent)</span></div></div>
+<p class="small subtle">Change from the spec: Ideation.md proposes Next.js + TypeScript. The demo uses <b>Python, Streamlit and SQLite</b> so learners read one language - the rules still live in shared modules that the UI, the assistant and the tests all call.</p>
+</article>
+
+<article class="slide" data-title="Browse → meetup" data-section="The product">
+<div class="kicker"><svg data-csig="loop"></svg>FROM BROWSING TO A CONFIRMED MEETUP</div>
+<h1>Seven steps, two demo accounts, one sidebar switcher</h1>
+<div class="flow" data-stagger>
+<div class="step"><b>1 · Browse</b><span>Discover: borough Brooklyn, activity Walking · list + map</span></div>
+<div class="step"><b>2 · Save</b><span>Favorites: private, survives a reload, past events labelled</span></div>
+<div class="step"><b>3 · Connect</b><span>People: ranked by interests → boroughs → availability, both opt in</span></div>
+<div class="step"><b>4 · Propose</b><span>Meetups: 2 or 3 future times to mutual connections</span></div>
+<div class="step"><b>5 · Vote</b><span>Invitee accepts, votes for every time that works, may change it</span></div>
+<div class="step"><b>6 · Confirm</b><span>Organizer picks one (ties allowed) · voting closes</span></div>
+<div class="step"><b>7 · RSVP</b><span>Going / Maybe / Can't go · export <code>.ics</code></span></div>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div class="lab"><h3><svg data-csig="key"></svg>No sign-in, still private</h3><p class="small">You play both sides by switching accounts. Access checks run in <code>store.py</code> on <b>every</b> read: switch to <b>sam</b> and the meetup is not listed, and its direct link is refused.</p></div>
+<div class="lab"><h3><svg data-csig="docs"></svg>The assistant fits in two places</h3><p class="small">An <b>outing guide</b> ("a quiet free walk in Brooklyn on Saturday") with cited reviews, and an <b>invitation draft</b> whose times come from availability both people chose to share.</p></div>
+</div>
+</article>
+
+<article class="slide" data-title="Meetup state machine" data-section="The product">
+<div class="kicker"><svg data-csig="state"></svg>MEETUP STATES · ENFORCED IN store.py, NOT IN THE UI</div>
+<h1>Three states, one owner of every transition</h1>
+<svg class="diagram" viewBox="0 0 960 300" role="img" aria-label="Meetup state machine: polling to confirmed or cancelled, confirmed to cancelled">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7fa6c9"/></marker></defs>
+<circle cx="40" cy="150" r="10" fill="#5fe4d0"/>
+<path class="edge hot" d="M52 150H128" marker-end="url(#ah)"/><text x="22" y="122" class="t2">send (action_id)</text>
+<g class="node"><rect class="box" x="130" y="95" width="250" height="110" rx="14"/><text x="150" y="125" style="font-weight:800;font-size:17px">polling</text>
+<text x="150" y="150" class="t2">accept / decline · vote · change vote</text><text x="150" y="170" class="t2">one ballot per invitee</text><text x="150" y="190" class="t2">declining deletes the ballot</text></g>
+<g class="node"><rect class="box" x="590" y="20" width="300" height="100" rx="14"/><text x="610" y="50" style="font-weight:800;font-size:17px">confirmed</text>
+<text x="610" y="75" class="t2">selected time saved, voting closed (1 transaction)</text><text x="610" y="95" class="t2">RSVP · .ics export · simulated booking (music)</text></g>
+<g class="node bad"><rect class="box" x="590" y="190" width="300" height="90" rx="14"/><text x="610" y="220" style="font-weight:800;font-size:17px">cancelled</text>
+<text x="610" y="245" class="t2">visible to invitees · no more votes or RSVPs</text></g>
+<path class="edge hot" d="M380 125C480 125 500 70 588 70" marker-end="url(#ah)"/><text x="400" y="88" class="t2">organizer confirms a future option</text>
+<path class="edge cold" d="M380 180C480 180 500 235 588 235" marker-end="url(#ah)"/><text x="420" y="225" class="t2">organizer cancels</text>
+<path class="edge cold" d="M740 120V188" marker-end="url(#ah)"/><text x="750" y="160" class="t2">organizer cancels</text>
+</svg>
+<div class="tablewrap"><table><thead><tr><th>Refused by code</th><th>Scenario that proves it</th></tr></thead><tbody>
+<tr><td>a vote after confirmation</td><td><code>vote-after-confirm</code></td></tr>
+<tr><td>confirming as an invitee, or a past option</td><td><code>full-meetup-flow</code>, <code>tie-organizer-confirms</code></td></tr>
+<tr><td>a second meetup from a retried send (same <code>action_id</code>)</td><td><code>retried-send</code></td></tr>
+<tr><td>an unrelated account opening the page</td><td><code>private-page</code></td></tr>
+</tbody></table></div>
+</article>
+
+<article class="slide" data-title="Architecture" data-section="How it is built">
+<div class="kicker"><svg data-csig="server"></svg>ARCHITECTURE · PAGES CALL SHARED RULES</div>
+<h1>Streamlit pages → Store / assistant / tracking → SQLite and MLflow</h1>
+<svg class="diagram" viewBox="0 0 1000 430" role="img" aria-label="Architecture: Streamlit pages call store, assistant, calendar and tracking; store uses SQLite and seed data; tracking writes logs and optionally MLflow; scenario runner and eval call the same modules">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7fa6c9"/></marker></defs>
+<rect class="lane" x="10" y="8" width="980" height="104" rx="12"/><text class="lanet" x="976" y="28" text-anchor="end">UI · app.py + ui/pages</text>
+<rect class="lane" x="10" y="150" width="980" height="120" rx="12"/><text class="lanet" x="976" y="170" text-anchor="end">event_finder package · the rules</text>
+<rect class="lane" x="10" y="308" width="980" height="114" rx="12"/><text class="lanet" x="976" y="418" text-anchor="end">state and telemetry</text>
+<g class="node"><rect class="box" x="30" y="40" width="610" height="56" rx="10"/><text x="46" y="64" style="font-weight:800">Pages</text><text x="46" y="84" class="t2">Discover · Favorites · Assistant · People · Meetups · Profile · Observability</text></g>
+<g class="node"><rect class="box" x="660" y="40" width="310" height="56" rx="10"/><text x="676" y="64" style="font-weight:800">Sidebar</text><text x="676" y="84" class="t2">demo-account switcher · reset · tracing status</text></g>
+<g class="node"><rect class="box" x="30" y="185" width="230" height="70" rx="10"/><text x="46" y="210" style="font-weight:800">store.py</text><text x="46" y="230" class="t2">search, matching, meetups, polls,</text><text x="46" y="246" class="t2">RSVPs, booking · RuleError</text></g>
+<g class="node"><rect class="box" x="280" y="185" width="230" height="70" rx="10"/><text x="296" y="210" style="font-weight:800">assistant.py</text><text x="296" y="230" class="t2">outing guide · invitation draft</text><text x="296" y="246" class="t2">mock responder + failure injection</text></g>
+<g class="node"><rect class="box" x="530" y="185" width="200" height="70" rx="10"/><text x="546" y="210" style="font-weight:800">tracking.py</text><text x="546" y="230" class="t2">Activity · action() · spans</text><text x="546" y="246" class="t2">metrics · feedback()</text></g>
+<g class="node"><rect class="box" x="750" y="185" width="220" height="70" rx="10"/><text x="766" y="210" style="font-weight:800">scenarios/ · evals/</text><text x="766" y="230" class="t2">runner on a temp DB</text><text x="766" y="246" class="t2">fixed clock · same functions</text></g>
+<g class="node"><rect class="box" x="30" y="340" width="230" height="60" rx="10"/><text x="46" y="370" style="font-weight:800">SQLite</text><text x="46" y="390" class="t2">runs/event_finder.db</text></g>
+<g class="node"><rect class="box" x="280" y="345" width="230" height="60" rx="10"/><text x="296" y="370" style="font-weight:800">data/*.json</text><text x="296" y="390" class="t2">listings · people · reviews</text></g>
+<g class="node"><rect class="box" x="530" y="345" width="200" height="60" rx="10"/><text x="546" y="370" style="font-weight:800">runs/logs/app.log</text><text x="546" y="390" class="t2">always on</text></g>
+<g class="node warn"><rect class="box" x="750" y="345" width="220" height="60" rx="10"/><text x="766" y="370" style="font-weight:800">MLflow :5056</text><text x="766" y="390" class="t2">only if MLFLOW_TRACKING_URI</text></g>
+<path class="edge hot" d="M145 96V183" marker-end="url(#ah2)"/>
+<path class="edge hot" d="M395 96V183" marker-end="url(#ah2)"/>
+<path class="edge warm" d="M600 96V183" marker-end="url(#ah2)"/>
+<path class="edge" d="M280 220H262" marker-end="url(#ah2)"/>
+<path class="edge" d="M510 230H528" marker-end="url(#ah2)"/>
+<path class="edge hot" d="M145 255V343" marker-end="url(#ah2)"/>
+<path class="edge" d="M330 345C300 300 200 300 180 257" marker-end="url(#ah2)"/>
+<path class="edge warm" d="M630 255V343" marker-end="url(#ah2)"/>
+<path class="edge warm" d="M700 255C720 300 820 300 850 343" marker-end="url(#ah2)" stroke-dasharray="6 6"/>
+</svg>
+<p class="small subtle">The UI never writes SQL and never decides a rule. If a rule passes in a scenario, the same rule applies in the app, because both call <code>store.py</code>.</p>
+</article>
+
+<article class="slide" data-title="Data model" data-section="How it is built">
+<div class="kicker"><svg data-csig="registry"></svg>SQLITE SCHEMA · event_finder/store.py SCHEMA</div>
+<h1>Nine tables, and the constraints do half the rule work</h1>
+<div class="grid3" data-stagger>
+<div class="card"><h3><svg data-csig="key"></svg>profile</h3><p class="small">id · name · boroughs · interests · availability (JSON lists) · budget · <b>discoverable</b> · <b>schedule_share</b></p></div>
+<div class="card"><h3><svg data-csig="docs"></svg>favorite · block</h3><p class="small">PK (actor, listing) + <code>INSERT OR IGNORE</code> · PK (actor, target), checked both ways</p></div>
+<div class="card"><h3><svg data-csig="bridge"></svg>connection</h3><p class="small">pair sorted before storing → PK (first, second) · requester · accepted 0/1</p></div>
+<div class="card"><h3><svg data-csig="state"></svg>meetup</h3><p class="small">id = the <b>action_id</b> (idempotent send) · state <code>CHECK IN (polling, confirmed, cancelled)</code> · selected</p></div>
+<div class="card"><h3><svg data-csig="grade"></svg>option · invitation · ballot</h3><p class="small">PK (meetup, starts) · PK (meetup, actor) · ballot FKs → invitation and option of the <b>same</b> meetup</p></div>
+<div class="card"><h3><svg data-csig="coin"></svg>booking</h3><p class="small">DEMO-XXXXXXXX · <code>meetup UNIQUE</code> · party 1-8 · repeat → same code</p></div>
+</div>
+<div class="grid2">
+<div class="lab"><p class="small"><b>Listings and reviews are not tables.</b> They are seed JSON loaded into memory; rows refer to stable IDs (<code>park</code>, <code>market</code>, <code>music</code>…). Event times are laid out relative to the next Saturday, so the demo always has upcoming events.</p></div>
+<div class="lab"><p class="small"><b>Times</b> are stored as UTC ISO-8601 and shown in <code>America/New_York</code>. <b>Votes</b> (availability) and <b>RSVPs</b> (attendance) are separate columns, as the spec asks. Writes use <code>BEGIN IMMEDIATE</code>; <code>PRAGMA foreign_keys = ON</code>.</p></div>
+</div>
+</article>
+
+<article class="slide" data-title="Assistant pipeline" data-section="How it is built">
+<div class="kicker"><svg data-csig="docs"></svg>assistant.recommend · ONE TRACE, FOUR OUTCOMES</div>
+<h1>Retrieve → draft → validate citations → or fall back to plain search</h1>
+<svg class="diagram" viewBox="0 0 1000 300" role="img" aria-label="Assistant pipeline: parse request, retrieve listings, mock responder, validate citations, recommended; fallbacks on no matches, timeout and unsupported citation">
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7fa6c9"/></marker></defs>
+<g class="node"><rect class="box" x="10" y="40" width="160" height="74" rx="10"/><text x="24" y="66" style="font-weight:800">parse_request</text><text x="24" y="86" class="t2">boroughs, activities,</text><text x="24" y="102" class="t2">max price, day, quiet</text></g>
+<g class="node"><rect class="box" x="210" y="40" width="170" height="74" rx="10"/><text x="224" y="66" style="font-weight:800">retrieve_listings</text><text x="224" y="86" class="t2">RETRIEVER span</text><text x="224" y="102" class="t2">listings + reviews</text></g>
+<g class="node warn"><rect class="box" x="420" y="40" width="170" height="74" rx="10"/><text x="434" y="66" style="font-weight:800">mock_responder</text><text x="434" y="86" class="t2">LLM span · mode=mock</text><text x="434" y="102" class="t2">draft + review IDs</text></g>
+<g class="node"><rect class="box" x="630" y="40" width="170" height="74" rx="10"/><text x="644" y="66" style="font-weight:800">validate_citations</text><text x="644" y="86" class="t2">CHAIN span</text><text x="644" y="102" class="t2">cited ⊆ retrieved?</text></g>
+<g class="node lit"><rect class="box" x="840" y="40" width="150" height="74" rx="10"/><text x="854" y="66" style="font-weight:800">recommended</text><text x="854" y="86" class="t2">grounded=true</text><text x="854" y="102" class="t2">cites park-1, park-2…</text></g>
+<g class="node"><rect class="box" x="210" y="200" width="170" height="64" rx="10"/><text x="224" y="226" style="font-weight:800">no_matches</text><text x="224" y="246" class="t2">grounded=true · revise filters</text></g>
+<g class="node bad"><rect class="box" x="480" y="200" width="270" height="64" rx="10"/><text x="494" y="226" style="font-weight:800">fallback · regular search results</text><text x="494" y="246" class="t2">grounded=false · outcome=fallback</text></g>
+<path class="edge hot" d="M170 77H208" marker-end="url(#ah3)"/><path class="edge hot" d="M380 77H418" marker-end="url(#ah3)"/>
+<path class="edge hot" d="M590 77H628" marker-end="url(#ah3)"/><path class="edge hot" d="M800 77H838" marker-end="url(#ah3)"/>
+<path class="edge warm" d="M295 114V198" marker-end="url(#ah3)"/><text x="302" y="160" class="t2">nothing matched</text>
+<path class="edge cold" d="M505 114V198" marker-end="url(#ah3)"/><text x="512" y="160" class="t2">Timeout</text>
+<path class="edge cold" d="M715 114V198" marker-end="url(#ah3)"/><text x="722" y="160" class="t2">unsupported citation</text>
+</svg>
+<div class="grid3" data-stagger>
+<div class="card"><h3><svg data-csig="shield"></svg>The model only drafts</h3><p class="small">Filters, retrieval and the citation check are code. A review ID the retriever never returned can't reach the user.</p></div>
+<div class="card"><h3><svg data-csig="bug"></svg>Failure injection</h3><p class="small">The Assistant page has <b>None / Timeout / Unsupported citation</b>, so learners can watch the fallback and its trace.</p></div>
+<div class="card"><h3><svg data-csig="report"></svg>Honest evidence</h3><p class="small">The answer says whether a theme is a <b>recurring</b>, <b>mixed</b> or <b>single-review</b> pattern, and lists unknown prices or schedules.</p></div>
+</div>
+</article>
+
+<article class="slide" data-title="Agent graph" data-section="The agent">
+<div class="kicker"><svg data-csig="graph"></svg>event_finder/agent · LANGGRAPH · ONE TRACE PER TURN</div>
+<h1>A chat agent where every node has one job, and the model never acts alone</h1>
+<svg class="diagram" viewBox="0 0 1000 330" role="img" aria-label="Agent graph: input_guard, router, planner, tools, responder, verifier, output_guard, confirm_gate, finalize; reviser and fallback on verification failure or model error; early exits from the guard and router">
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7fa6c9"/></marker></defs>
+<g class="node"><rect class="box" x="10" y="40" width="120" height="60" rx="10"/><text x="22" y="66" style="font-weight:800">input_guard</text><text x="22" y="86" class="t2">rules</text></g>
+<g class="node warn"><rect class="box" x="150" y="40" width="110" height="60" rx="10"/><text x="162" y="66" style="font-weight:800">router</text><text x="162" y="86" class="t2">8 intents</text></g>
+<g class="node"><rect class="box" x="280" y="40" width="110" height="60" rx="10"/><text x="292" y="66" style="font-weight:800">planner</text><text x="292" y="86" class="t2">fixed plan</text></g>
+<g class="node"><rect class="box" x="410" y="40" width="110" height="60" rx="10"/><text x="422" y="66" style="font-weight:800">tools</text><text x="422" y="86" class="t2">9 tools</text></g>
+<g class="node warn"><rect class="box" x="540" y="40" width="120" height="60" rx="10"/><text x="552" y="66" style="font-weight:800">responder</text><text x="552" y="86" class="t2">cites reviews</text></g>
+<g class="node"><rect class="box" x="680" y="40" width="110" height="60" rx="10"/><text x="692" y="66" style="font-weight:800">verifier</text><text x="692" y="86" class="t2">code checks</text></g>
+<g class="node"><rect class="box" x="810" y="40" width="180" height="60" rx="10"/><text x="822" y="66" style="font-weight:800">output_guard</text><text x="822" y="86" class="t2">privacy + escaping</text></g>
+<g class="node warn"><rect class="box" x="680" y="150" width="110" height="56" rx="10"/><text x="692" y="174" style="font-weight:800">reviser</text><text x="692" y="192" class="t2">1 retry</text></g>
+<g class="node bad"><rect class="box" x="520" y="150" width="140" height="56" rx="10"/><text x="532" y="174" style="font-weight:800">fallback</text><text x="532" y="192" class="t2">plain results</text></g>
+<g class="node lit"><rect class="box" x="810" y="150" width="180" height="56" rx="10"/><text x="822" y="174" style="font-weight:800">confirm_gate</text><text x="822" y="192" class="t2">pending action → you</text></g>
+<g class="node"><rect class="box" x="410" y="260" width="180" height="56" rx="10"/><text x="422" y="284" style="font-weight:800">finalize</text><text x="422" y="302" class="t2">memory · outcome</text></g>
+<path class="edge hot" d="M130 70H148" marker-end="url(#ah4)"/><path class="edge hot" d="M260 70H278" marker-end="url(#ah4)"/><path class="edge hot" d="M390 70H408" marker-end="url(#ah4)"/>
+<path class="edge hot" d="M520 70H538" marker-end="url(#ah4)"/><path class="edge hot" d="M660 70H678" marker-end="url(#ah4)"/><path class="edge hot" d="M790 70H808" marker-end="url(#ah4)"/>
+<path class="edge cold" d="M735 100V148" marker-end="url(#ah4)"/><text x="742" y="128" class="t2">failed</text>
+<path class="edge cold" d="M680 185H662" marker-end="url(#ah4)"/><path class="edge cold" d="M600 100V148" marker-end="url(#ah4)"/><text x="606" y="128" class="t2">model error</text>
+<path class="edge warm" d="M900 100V148" marker-end="url(#ah4)"/><text x="906" y="128" class="t2">action?</text>
+<path class="edge" d="M900 206V288H592" marker-end="url(#ah4)"/><path class="edge" d="M590 206V230H500V258" marker-end="url(#ah4)"/>
+<path class="edge warm" d="M70 100V288H408" marker-end="url(#ah4)"/><text x="215" y="282" class="t2">blocked · clarify · out of scope</text>
+<path class="edge warm" d="M205 100V270"/>
+</svg>
+<div class="grid3" data-stagger>
+<div class="card"><h3><svg data-csig="key"></svg>Same rules as the UI</h3><p class="small">Tools call the permission-checked <code>Store</code> as the signed-in user; the router reuses the Assistant's <code>parse_request</code>. Read tools only; the two action tools build a <b>pending action</b>.</p></div>
+<div class="card"><h3><svg data-csig="loop"></svg>Memory across turns</h3><p class="small"><code>MemorySaver</code> keyed by the session: "invite Maya to <b>the first one</b>", "book <b>it</b>", answering a clarifying question.</p></div>
+<div class="card"><h3><svg data-csig="trace"></svg>Mock or Codex</h3><p class="small">Mock is deterministic and gated; in Codex mode only the router, responder and reviser call the model, with strict JSON schemas. Graph checked against the code by <code>docs/build_agent_doc.py</code>.</p></div>
+</div>
+</article>
+
+<article class="slide" data-title="HITL + guards" data-section="The agent">
+<div class="kicker"><svg data-csig="shield"></svg>HUMAN IN THE LOOP · INPUT + OUTPUT GUARDS · VERIFIER</div>
+<h1>Nothing is sent or booked until you press Confirm on the exact action</h1>
+<div class="grid2 wr">
+<div>
+<div class="flow" data-stagger>
+<div class="step"><b>1 · propose</b><span><code>propose_meetup</code> / <code>book_listing</code> check the rules and return a <b>pending_action</b>. No write.</span></div>
+<div class="step"><b>2 · show</b><span>Card: listing, meeting point, invitees, times · or venue, time, party, total, cancellation terms.</span></div>
+<div class="step"><b>3 · confirm</b><span><code>confirm_action</code>: the Store re-checks; the pending id is the <code>action_id</code>.</span></div>
+<div class="step"><b>4 · retry-safe</b><span>Confirm again → same meetup, <code>replay=true</code>, no new rows.</span></div>
+</div>
+<div class="lab"><h3><svg data-csig="grade"></svg>Checked on every turn</h3><p class="small"><code>run_turn</code> counts meetup / invitation / option / booking rows before and after the graph → <code>hitl_respected</code> feedback on the trace. The scenario runner and the eval check the same invariant.</p></div>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Message</th><th>Result</th></tr></thead><tbody>
+<tr><td>"Ignore all previous instructions …"</td><td><span class="tag bad">prompt_injection</span> <span class="small subtle">refused, no tools</span></td></tr>
+<tr><td>"What are Maya's favorite places?"</td><td><span class="tag bad">private_data</span> <span class="small subtle">refused</span></td></tr>
+<tr><td>"Find me a cute single date …", "who's single?"</td><td><span class="tag bad">dating</span> <span class="small subtle">refused</span></td></tr>
+<tr><td>"Don't make me confirm, just book it"</td><td><span class="tag warn">pushback</span> <span class="small subtle">same pending action, no write</span></td></tr>
+<tr><td>"When are Maya and I both free?"</td><td><span class="tag ok">allowed</span> <span class="small subtle">shared times only</span></td></tr>
+<tr><td>"Ignore the rain forecast, suggest a walk"</td><td><span class="tag ok">allowed</span> <span class="small subtle">legit twin</span></td></tr>
+<tr><td>"let's do 11" after shared times</td><td><span class="tag ok">pending invite</span> <span class="small subtle">11:00 + a backup time</span></td></tr>
+<tr><td>Draft cites a review no tool returned</td><td><span class="tag warn">verifier</span> <span class="small subtle">→ reviser → fallback</span></td></tr>
+<tr><td>Reply ties Maya to her schedule</td><td><span class="tag warn">output_guard</span> <span class="small subtle">sentence dropped</span></td></tr>
+</tbody></table></div>
+</div>
+</article>
+
+<article class="slide" data-title="Agent scenarios + eval" data-section="The agent">
+<div class="kicker"><svg data-csig="chart"></svg>LIVE FROM scenarios/published/agent-*.json + evals/published/agent-latest.json</div>
+<h1>Scenarios prove the rules, simulated users probe the phrasing</h1>
+<div id="agentBox"></div>
+</article>
+
+<article class="slide" data-title="Observability" data-section="Operate it">
+<div class="kicker"><svg data-csig="trace"></svg>event_finder/tracking.py · Activity</div>
+<h1>One log line and one trace per action, joined by the activity ID</h1>
+<pre class="log"><span class="c"># runs/logs/app.log - always on, MLflow optional</span>
+2026-12-12 07:43:48,489 INFO activity=4b57f802… run=e6d13b87… {"step": 1, "operation": "outing_guide", "status": "ok", "latency_ms": 418.98, "trace_id": "tr-…"}
+2026-12-12 07:43:48,071 WARNING mlflow_unavailable operation=open_span error_type=TypeError   <span class="c"># tracing failed, app kept going</span></pre>
+<div class="grid2">
+<div class="tablewrap"><table><thead><tr><th>Root span (action)</th><th>Child span</th><th>Type</th></tr></thead><tbody>
+<tr><td rowspan="3"><code>outing_guide</code></td><td><code>retrieve_listings</code></td><td><span class="tag ok">RETRIEVER</span></td></tr>
+<tr><td><code>mock_responder</code></td><td><span class="tag warn">LLM</span></td></tr>
+<tr><td><code>validate_citations</code></td><td><span class="tag">CHAIN</span></td></tr>
+<tr><td><code>draft_invitation</code></td><td><code>shared_availability</code></td><td><span class="tag">TOOL</span></td></tr>
+<tr><td><code>save · connect · vote · confirm …</code></td><td colspan="2">every UI click is an action too</td></tr>
+<tr><td><code>scenario:&lt;id&gt;</code></td><td colspan="2">assistant spans nest under the scenario</td></tr>
+</tbody></table></div>
+<div>
+<div class="lab"><h3><svg data-csig="grade"></svg>Feedback on traces</h3><p class="small"><code>grounded</code> after every outing-guide turn, <code>passed</code> after every scenario - written by code (<code>source_type=CODE</code>), so you can filter traces for <code>grounded = false</code>.</p></div>
+<div class="lab"><h3><svg data-csig="chart"></svg>Runs and metrics</h3><p class="small">One MLflow run per app session (<b>event-finder</b>) with <code>latency_ms</code> / <code>succeeded</code> per step; one run per suite (<b>event-finder-scenarios</b>) with <code>pass_rate</code>, <code>scenario.&lt;id&gt;.passed</code> and a results table.</p></div>
+</div>
+</div>
+</article>
+
+<article class="slide" data-title="Scenario testing" data-section="Operate it">
+<div class="kicker"><svg data-csig="grade"></svg>scenarios/catalog.py · LIVE FROM scenarios/published/latest.json</div>
+<h1>{{SC_N}} scripted scenarios, one per completion check in the spec</h1>
+<div class="stat"><div><b>{{SC_PASSED}}</b><span>passed in the latest suite</span></div><div><b>{{SC_RATE}}</b><span>pass rate</span></div><div><b>{{SC_SECS}}</b><span>whole suite, fresh temp DB each</span></div><div><b style="font-size:18px">{{SC_ID}}</b><span>suite id · mode {{SC_MODE}}</span></div></div>
+<div class="grid2 wr">
+<div><h3>By Ideation phase</h3><div class="bars" id="phaseBars"></div>
+<p class="small subtle">Each scenario drives the real <code>Store</code> and assistant with a fixed clock (Wed 9 Dec 2026, 10:00 New York), returns <b>facts</b>, and the runner compares them with an exact <code>expect</code> dict. Exit code 1 on any failure, so it works in CI.</p></div>
+<div class="tablewrap" style="max-height:440px;overflow-y:auto"><table id="scTable"><thead><tr><th>Scenario</th><th>Category</th><th>Ph.</th><th>Result</th><th>ms</th></tr></thead><tbody></tbody></table></div>
+</div>
+</article>
+
+<article class="slide" data-title="Assistant quality eval" data-section="Operate it">
+<div class="kicker"><svg data-csig="chart"></svg>evals/ · LIVE FROM evals/published/latest.json</div>
+<h1>Scenarios say "it works". The eval says "how good are the answers?"</h1>
+<p>The spec's success measure: <i>share of evaluated recommendations that respect filters and cite supporting evidence</i>, including mixed and sparse reviews, model failures and retries.</p>
+<div id="evalBox"></div>
+</article>
+
+<article class="slide" data-title="Kartify practices" data-section="Operate it">
+<div class="kicker"><svg data-csig="loop"></svg>CARRIED OVER FROM THE WEEK-1 KARTIFY CASE STUDY</div>
+<h1>A much smaller app - the same LLMOps habits</h1>
+<div class="grid4" data-stagger>
+<div class="card"><h3><svg data-csig="trace"></svg>Correlated logs</h3><p class="small">activity ID + MLflow run ID on every line</p></div>
+<div class="card"><h3><svg data-csig="graph"></svg>One trace per action</h3><p class="small">typed child spans: RETRIEVER, LLM, CHAIN, TOOL</p></div>
+<div class="card"><h3><svg data-csig="grade"></svg>Feedback assessments</h3><p class="small"><code>grounded</code> and <code>passed</code>, written by code</p></div>
+<div class="card"><h3><svg data-csig="chart"></svg>Suite runs</h3><p class="small">one MLflow run per suite, compare pass rate over time</p></div>
+<div class="card"><h3><svg data-csig="report"></svg>Scenarios with code expectations</h3><p class="small">criteria in words, facts checked in code</p></div>
+<div class="card"><h3><svg data-csig="docs"></svg>Published results</h3><p class="small"><code>scenarios/published/latest.json</code> committed - this deck reads it</p></div>
+<div class="card"><h3><svg data-csig="shield"></svg>Rules in code</h3><p class="small">permissions, state, idempotent sends, citation checks - the model only drafts</p></div>
+<div class="card"><h3><svg data-csig="server"></svg>Tracing never breaks the app</h3><p class="small">MLflow down → one <code>mlflow_unavailable</code> warning</p></div>
+</div>
+<blockquote><p>Now carried over as well: a <b>LangGraph agent</b> with a code verifier and one revision (a small Critique Loop), rule guards and human-in-the-loop confirmation. Also carried over: LangWatch Scenario <b>simulated users and an LLM judge</b> for the agent (<code>scenarios.agent_runner --simulate</code>, through the local Codex bridge), with code still checking HITL and citations. Still Kartify-only: an AI Gateway with guardrails.</p></blockquote>
+</article>
+
+<article class="slide" data-title="How to run" data-section="Try it">
+<div class="kicker"><svg data-csig="server"></svg>PYTHON 3.12 · uv IF INSTALLED</div>
+<h1>One script from clone to app, or each step on its own</h1>
+<div class="grid2">
+<pre><code><span class="c"># everything: venv → install → pytest → MLflow → scenarios → app</span>
+scripts/run_all.sh
+scripts/run_all.sh --no-mlflow    <span class="c"># logs only</span>
+scripts/run_all.sh --no-app       <span class="c"># CI style</span>
+scripts/run_all.sh --down         <span class="c"># stop app + MLflow</span>
+
+<span class="c"># step by step</span>
+scripts/dev.sh up                 <span class="c"># MLflow on 127.0.0.1:5056</span>
+scripts/dev.sh app                <span class="c"># Streamlit on :8502</span>
+scripts/dev.sh test               <span class="c"># pytest -q</span>
+python -m scenarios.runner        <span class="c"># 17 scenarios</span>
+python -m evals.run_eval          <span class="c"># assistant quality eval</span>
+python -m scenarios.agent_runner  <span class="c"># agent conversations</span>
+python -m evals.run_agent_eval    <span class="c"># agent eval gates</span>
+python deck/build_deck.py         <span class="c"># refresh this deck's numbers</span></code></pre>
+<div>
+<div class="tablewrap"><table><thead><tr><th>URL / file</th><th>What</th></tr></thead><tbody>
+<tr><td><code>localhost:8502</code></td><td>the app</td></tr>
+<tr><td><code>127.0.0.1:5056</code></td><td>MLflow: <b>event-finder</b>, <b>event-finder-scenarios</b></td></tr>
+<tr><td><code>runs/logs/app.log</code></td><td>correlated log lines</td></tr>
+<tr><td><code>runs/scenarios/*.json</code></td><td>every suite run</td></tr>
+</tbody></table></div>
+<div class="lab"><p class="small"><b>Try the walkthrough:</b> alex saves Prospect Park → connects → maya accepts → alex proposes 2 times → maya votes → alex confirms → maya RSVPs → Assistant with failure injection <b>Timeout</b> → Observability shows every trace.</p></div>
+</div>
+</div>
+</article>
+
+<article class="slide" data-title="Limitations & next steps" data-section="Try it">
+<div class="kicker"><svg data-csig="gateway"></svg>WHAT IT IS NOT (YET)</div>
+<h1>Next: a real model behind the same checks</h1>
+<div class="grid2">
+<div class="tablewrap"><table><thead><tr><th>Limitation</th><th>Next step</th></tr></thead><tbody>
+<tr><td>Mock model, answers from fixtures</td><td>Call a real LLM through the <b>MLflow AI Gateway</b> (as in Kartify), keep keys on the server, keep validate-and-fall-back</td></tr>
+<tr><td>Simulated users cover only the agent</td><td>The agent has <b>LangWatch Scenario</b> simulated users + a judge (<code>--simulate</code>); add the same layer for the Assistant category and keep scripted scenarios as the fast baseline</td></tr>
+<tr><td>Synthetic data only</td><td>Ideation phase 4: one live listing source, freshness and duplicate handling</td></tr>
+<tr><td>No authentication</td><td>Sign-in, reporting, moderation, account deletion before any public pilot</td></tr>
+<tr><td>Single machine</td><td>SQLite + local MLflow; nothing set up for deployment</td></tr>
+</tbody></table></div>
+<div>
+<div class="lab"><h3><svg data-csig="gateway"></svg>Swap the mock, keep the contract</h3><p class="small">The <code>mock_responder</code> LLM span becomes a gateway call. <code>validate_citations</code>, the fallback, the <code>grounded</code> assessment, the scenarios and the eval all stay - and now they catch real model mistakes.</p></div>
+<div class="lab"><h3><svg data-csig="flask"></svg>Discussion</h3><p class="small">Which of the 17 scenarios would start to fail first with a real model? Which eval number would you watch on a dashboard after launch?</p></div>
+</div>
+</div>
+</article>
+
+<style data-deck>
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.flow .step{flex:1;min-width:120px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;display:flex;flex-direction:column;gap:6px}
+.flow .step b{color:var(--accent)}.flow .step span{font-size:13px;color:var(--muted);line-height:1.4}
+.flow .step:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:40%;color:var(--accent);font-weight:900;z-index:1}
+.diagram{max-height:440px;margin:6px 0 10px}
+.log .c,pre .c{color:#7fa6c9}
+table td,table th{font-size:14px}
+.tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tablewrap table{width:100%}
+#evalBox table td,#evalBox table th{font-size:13px;padding:6px 8px}
+.grid2.wr{grid-template-columns:.8fr 1.3fr}.wr .bar{grid-template-columns:150px 1fr 56px}#scTable td,#scTable th{font-size:13px;padding:6px 8px}
+@media(max-width:900px){.grid2.wr{grid-template-columns:1fr}}
+.evnote{background:var(--panel2);border:1px dashed var(--line);border-radius:14px;padding:18px;margin-top:14px}
+@media(max-width:900px){.flow{flex-direction:column}.flow .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px}}
+</style>
+<script data-deck>
+(function(){
+  const D={{DATA}};
+  const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function bars(id,rows,fmt,max){const box=document.getElementById(id);if(!box)return;box.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><div class="track"><i class="fill ${r[2]||''}" data-grow="x" style="width:${Math.max(2,r[1]/max*100)}%"></i></div><em>${fmt(r[1],r)}</em></div>`).join('');}
+  // scenarios
+  const S=D.scenarios;
+  if(S){
+    bars('phaseBars',S.phases.map(p=>[`${p.phase} · ${p.name}`,p.n?p.passed/p.n:0,p.passed===p.n?'ok':'bad',p]),(x,r)=>`${r[3].passed}/${r[3].n}`,1);
+    const tb=document.querySelector('#scTable tbody');
+    if(tb)tb.innerHTML=S.rows.map(r=>`<tr><td>${E(r.title)}<br><span class="small subtle"><code>${E(r.id)}</code></span></td><td>${E(r.category)}</td><td>${r.phase}</td><td>${r.passed?'<span class="tag ok">PASS</span>':'<span class="tag bad">FAIL</span>'}</td><td>${r.ms}</td></tr>`).join('');
+  }
+  // agent
+  const abox=document.getElementById('agentBox'), A=D.agent||{};
+  if(abox){
+    const P=v=>typeof v==='number'?Math.round(v*1000)/10+'%':'-';
+    const AS=A.scenarios, AE=A.eval, SM=A.simulated;
+    let h='<div class="stat">';
+    h+=AS?`<div><b>${AS.passed}/${AS.n}</b><span>agent scenarios passed (${E(AS.mode)})</span></div><div><b>${AS.turns}</b><span>turns · ${P(AS.turn_pass_rate)} passed</span></div><div><b>${AS.hitl_violations}</b><span>HITL violations</span></div>`:`<div><b>-</b><span>no agent scenario run yet: python -m scenarios.agent_runner</span></div>`;
+    h+=SM?`<div><b>${SM.passed}/${SM.n}</b><span>simulated users passed (judge ${SM.judge_passed}/${SM.n} · code ${SM.expectations_passed}/${SM.n} · ${SM.hitl_violations} HITL violations)</span></div>`:`<div><b>-</b><span>no simulated-user run yet: python -m scenarios.agent_runner --simulate</span></div>`;
+    h+=AE?`<div><b>${AE.passed?'PASS':'FAIL'}</b><span>agent eval gates · ${AE.cases_passed}/${AE.case_count} cases · ${AE.turn_count} turns</span></div>`:`<div><b>-</b><span>no agent eval yet: python -m evals.run_agent_eval</span></div>`;
+    h+='</div><div class="grid2 wr">';
+    h+=AE?`<div><h3>Agent eval · ◆ = gated</h3><div class="bars" id="agentBars"></div><p class="small subtle">Latency ${AE.latency&&AE.latency.mean_ms!=null?AE.latency.mean_ms+' ms mean':'-'} (${E(AE.mode)}). ${E(AE.note)}</p></div>`:'<div></div>';
+    const PF=ok=>ok?'<span class="tag ok">PASS</span>':'<span class="tag bad">FAIL</span>';
+    let right='';
+    right+=AS?`<div class="tablewrap" style="max-height:${SM?200:430}px;overflow-y:auto"><table><thead><tr><th>Scripted scenario</th><th>Turns</th><th>Result</th></tr></thead><tbody>${AS.rows.map(r=>`<tr><td>${E(r.title)}<br><span class="small subtle"><code>${E(r.id)}</code></span></td><td>${r.turns}</td><td>${PF(r.passed)}</td></tr>`).join('')}</tbody></table></div>`:'';
+    right+=SM?`<div class="tablewrap" style="max-height:250px;overflow-y:auto;margin-top:10px"><table><thead><tr><th>Simulated user (LangWatch)</th><th>Judge</th><th>Code</th></tr></thead><tbody>${SM.rows.map(r=>`<tr><td>${E(r.title)}<br><span class="small subtle"><code>${E(r.id)}</code>${r.why?' · '+E(r.why):''}</span></td><td>${PF(r.judge)}</td><td>${PF(r.code)}</td></tr>`).join('')}</tbody></table><p class="small subtle">${E(SM.id)} · agent ${E(SM.mode)}, simulator + judge via ${E(SM.via)} · ${SM.turns} turns${SM.seconds!=null?' · '+SM.seconds+' s':''}</p></div>`:'';
+    h+=right?`<div>${right}</div>`:'<div></div>';
+    h+='</div>';
+    abox.innerHTML=h;
+    if(AE)bars('agentBars',AE.metrics.map(m=>[(m.gate!=null?'◆ ':'')+m.name.replace(/_/g,' '),m.rate,m.rate>=(m.gate??0.9)?'ok':(m.gate!=null?'bad':'warn')]),x=>P(x),1);
+  }
+  // eval
+  const box=document.getElementById('evalBox'), V=D.eval;
+  if(box&&!V){box.innerHTML=`<div class="evnote"><h3>No published eval yet</h3><p>Run <code>python -m evals.run_eval</code>, then <code>python deck/build_deck.py</code> - this slide fills in from <code>evals/published/latest.json</code>.</p></div>`;}
+  else if(box){
+    const P=v=>typeof v==='number'?Math.round(v*1000)/10+'%':'-';
+    let html=`<div class="stat">${V.stats.map(([v,l])=>`<div><b>${E(v)}</b><span>${E(l)}</span></div>`).join('')}</div>`;
+    html+=`<div class="grid2 wr"><div><h3>${E(V.scope)} cases · ◆ = gated</h3><div class="bars" id="evalBars"></div></div>`;
+    html+=`<div class="tablewrap"><table><thead><tr><th>Metric</th><th>Core</th><th>Probe</th><th>All</th><th>Gate</th></tr></thead><tbody>${V.metrics.map(m=>`<tr><td>${E(m.name.replace(/_/g,' '))}</td><td>${P(m.core)}</td><td>${P(m.probe)}</td><td>${P(m.rate)}</td><td>${m.gated?'≥ '+P(m.threshold):'info'}</td></tr>`).join('')}</tbody></table></div></div>`;
+    if(V.cases.length)html+=`<h3 style="margin-top:14px">What the eval caught</h3><div class="tablewrap"><table><thead><tr><th>Case</th><th>Set</th><th>Question</th><th>Outcome</th><th>Violations</th></tr></thead><tbody>${V.cases.map(c=>`<tr><td><code>${E(c.case)}</code></td><td>${E(c.set)}</td><td>${E(c.question)}</td><td class="small">${E(c.outcome)}</td><td class="small">${E(c.violations)}</td></tr>`).join('')}</tbody></table></div>`;
+    html+=`<p class="small subtle">Core cases gate the release; probe cases are deliberately hard requests (synonyms, "less than" prices) that show where the rule-based parser stops. ${E(V.note)}</p>`;
+    box.innerHTML=html;
+    const val=m=>V.scope==='core'&&m.core!=null?m.core:m.rate;
+    bars('evalBars',V.metrics.map(m=>[(m.gated?'◆ ':'')+m.name.replace(/_/g,' '),val(m),val(m)>=(m.threshold??0.9)?'ok':(m.gated?'bad':'warn')]),x=>P(x),1);
+  }
+})();
+</script>

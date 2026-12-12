@@ -1,0 +1,37 @@
+# Offline checks: no model, no MLflow server, no Chrome needed.
+# The LangWatch simulation (--simulate) and Codex runs need a Codex sign-in, so they run locally only.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Unit, UI (AppTest) and agent tests
+        run: python -m pytest -q
+      - name: Scripted scenarios
+        run: python -m scenarios.runner
+      - name: Assistant eval (strict gate)
+        run: python -m evals.run_eval --strict
+      - name: Agent scenarios
+        run: python -m scenarios.agent_runner
+      - name: Agent eval
+        run: python -m evals.run_agent_eval
+      - name: Agent workflow doc matches the compiled graph
+        run: python docs/build_agent_doc.py

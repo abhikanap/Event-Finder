@@ -1,0 +1,31 @@
+# Local run data: SQLite demo DB, logs, MLflow server DB + artifacts, scenario runs, pid files
+# (scenarios/published/latest.json is committed on purpose)
+runs/
+mlruns/
+mlartifacts/
+mlflow.db
+*.db
+*.db-journal
+*.log
+*.pid
+
+# Secrets and local configuration
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Python / tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,49 @@
+# Local containers: the Event Finder app + an optional MLflow tracking server.
+#   docker compose up --build                 app http://localhost:8503   MLflow UI http://localhost:5058
+#   EVENT_FINDER_MLFLOW_URI= docker compose up --build app     app only, tracing off (mlflow still starts as a dependency
+#                                                               unless you pass --no-deps)
+# Host ports 8503/5058 avoid the local dev ports (scripts/dev.sh: app 8502, MLflow 5056). Render ignores this file.
+services:
+  app:
+    build: .
+    image: event-finder:local
+    ports: ["8503:8501"]
+    environment:
+      # In-network address of the mlflow service. Set EVENT_FINDER_MLFLOW_URI to "" to run offline.
+      MLFLOW_TRACKING_URI: ${EVENT_FINDER_MLFLOW_URI-http://mlflow:5000}
+      # Browser address of the same server, used for the sidebar / Observability links (http://mlflow:5000 only
+      # resolves inside the compose network). Tracing still goes to MLFLOW_TRACKING_URI.
+      EVENT_FINDER_MLFLOW_PUBLIC_URL: ${EVENT_FINDER_MLFLOW_PUBLIC_URL-http://localhost:5058}
+    volumes: ["app-runs:/app/runs"]          # SQLite demo DB + logs survive `docker compose down` (not `down -v`)
+    depends_on:
+      mlflow: { condition: service_healthy }
+
+  mlflow:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 MLFLOW_DISABLE_AGENT_HINT=1
+        RUN pip install "mlflow==3.18.0" && useradd --create-home --uid 10001 mlflow \
+            && mkdir -p /mlflow && chown mlflow:mlflow /mlflow
+        USER mlflow
+        WORKDIR /mlflow
+        EXPOSE 5000
+    image: event-finder-mlflow:local
+    command: >-
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --allowed-hosts "mlflow,mlflow:5000,localhost,localhost:5058,127.0.0.1,127.0.0.1:5058"
+    ports: ["5058:5000"]
+    volumes: ["mlflow-data:/mlflow"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  app-runs:
+  mlflow-data:

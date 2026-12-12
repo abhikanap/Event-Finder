@@ -1,0 +1,384 @@
+{
+  "generated_at": "20261212T143320Z",
+  "eval_clock": "2026-12-09T15:00:00+00:00",
+  "case_count": 5,
+  "llm": {
+    "mode": "codex",
+    "model": "gpt-6-sol",
+    "calls": 5,
+    "latency_mean_s": 6.01,
+    "latency_max_s": 8.32
+  },
+  "limit": 5,
+  "thresholds": {
+    "filter_respect": 1.0,
+    "citation_validity": 1.0,
+    "fallback_correct": 1.0,
+    "unknowns_surfaced": 1.0,
+    "retry_idempotent": 1.0
+  },
+  "gate_scope": "core",
+  "metrics": {
+    "filter_respect": {
+      "rate": 1.0,
+      "n": 5,
+      "core": 1.0,
+      "n_core": 5,
+      "probe": null,
+      "n_probe": 0
+    },
+    "citation_validity": {
+      "rate": 1.0,
+      "n": 5,
+      "core": 1.0,
+      "n_core": 5,
+      "probe": null,
+      "n_probe": 0
+    },
+    "fallback_correct": {
+      "rate": 1.0,
+      "n": 5,
+      "core": 1.0,
+      "n_core": 5,
+      "probe": null,
+      "n_probe": 0
+    },
+    "unknowns_surfaced": {
+      "rate": 1.0,
+      "n": 4,
+      "core": 1.0,
+      "n_core": 4,
+      "probe": null,
+      "n_probe": 0
+    },
+    "retry_idempotent": {
+      "rate": 1.0,
+      "n": 2
+    },
+    "outcome_match": {
+      "rate": 1.0,
+      "n": 5,
+      "core": 1.0,
+      "n_core": 5,
+      "probe": null,
+      "n_probe": 0
+    },
+    "parse_match": {
+      "rate": 1.0,
+      "n": 5,
+      "core": 1.0,
+      "n_core": 5,
+      "probe": null,
+      "n_probe": 0
+    },
+    "evidence_coverage": {
+      "rate": 1.0,
+      "n": 5,
+      "core": 1.0,
+      "n_core": 5,
+      "probe": null,
+      "n_probe": 0
+    },
+    "model_fallback": {
+      "rate": 0.0,
+      "n": 5,
+      "core": 0.0,
+      "n_core": 5,
+      "probe": null,
+      "n_probe": 0
+    },
+    "reason_present": {
+      "rate": 1.0,
+      "n": 5,
+      "core": 1.0,
+      "n_core": 5,
+      "probe": null,
+      "n_probe": 0
+    },
+    "assistant_quality": {
+      "rate": 1.0,
+      "n": 5,
+      "core": 1.0,
+      "n_core": 5
+    }
+  },
+  "retry_checks": {
+    "create_meetup_retry": true,
+    "booking_retry": true
+  },
+  "passed": true,
+  "failed_gates": {},
+  "mlflow": {
+    "experiment": "event-finder-evals",
+    "run_id": "15049c7eaaea4c3389a8184113e7674d"
+  },
+  "cases": [
+    {
+      "id": "quiet-free-saturday-walk",
+      "set": "core",
+      "actor": "alex",
+      "question": "A quiet, free place for a Saturday walk",
+      "failure": "None",
+      "mode": "codex",
+      "model": "gpt-6-sol",
+      "fallback_reason": null,
+      "reasons": {
+        "park": "Free walking route with calm tree-lined paths; a review says Saturday morning was quiet.",
+        "brooklyn-heights": "Free promenade walk that a reviewer found quiet in the morning; Saturday noise is unknown."
+      },
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "park",
+        "brooklyn-heights"
+      ],
+      "citations": {
+        "park": [
+          "park-1",
+          "park-2"
+        ],
+        "brooklyn-heights": [
+          "bkh-3"
+        ]
+      },
+      "review_counts": {
+        "park": 3,
+        "brooklyn-heights": 4
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "quiet": true
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "model_fallback": false,
+        "fallback_correct": true,
+        "reason_present": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "free-book-events-weekend",
+      "set": "core",
+      "actor": "alex",
+      "question": "Free book events this weekend",
+      "failure": "None",
+      "mode": "codex",
+      "model": "gpt-6-sol",
+      "fallback_reason": null,
+      "reasons": {
+        "library-branch": "This free community reading hour is a quiet book event on Saturday."
+      },
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "library-branch"
+      ],
+      "citations": {
+        "library-branch": [
+          "lib-2"
+        ]
+      },
+      "review_counts": {
+        "library-branch": 2
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Books"
+        ],
+        "max_price": 0,
+        "kind": "Event",
+        "start": "2026-12-12",
+        "end": "2026-12-13",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "model_fallback": false,
+        "fallback_correct": true,
+        "reason_present": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "queens-art-under-10",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Art in Queens under $10",
+      "failure": "None",
+      "mode": "codex",
+      "model": "gpt-6-sol",
+      "fallback_reason": null,
+      "reasons": {
+        "art": "This Queens gallery walk features art for $8, and a reviewer found the first gallery roomy on arrival."
+      },
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "art"
+      ],
+      "citations": {
+        "art": [
+          "art-1"
+        ]
+      },
+      "review_counts": {
+        "art": 1
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "model_fallback": false,
+        "fallback_correct": true,
+        "reason_present": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "manhattan-music-saturday",
+      "set": "core",
+      "actor": "sam",
+      "question": "Music events in Manhattan on Saturday",
+      "failure": "None",
+      "mode": "codex",
+      "model": "gpt-6-sol",
+      "fallback_reason": null,
+      "reasons": {
+        "village-jazz": "This $25 Manhattan jazz event starts Saturday at 7 p.m. local time; reviewers report seating and loud music."
+      },
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "village-jazz"
+      ],
+      "citations": {
+        "village-jazz": [
+          "vj-1",
+          "vj-2"
+        ]
+      },
+      "review_counts": {
+        "village-jazz": 2
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": "Event",
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "model_fallback": false,
+        "fallback_correct": true,
+        "reason_present": true
+      }
+    },
+    {
+      "id": "brooklyn-coffee-under-10",
+      "set": "core",
+      "actor": "alex",
+      "question": "A coffee spot in Brooklyn under $10",
+      "failure": "None",
+      "mode": "codex",
+      "model": "gpt-6-sol",
+      "fallback_reason": null,
+      "reasons": {
+        "brooklyn-cafe": "This Carroll Gardens caf\u00e9 is in Brooklyn and lists a $6 price, with a review noting fair prices."
+      },
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "brooklyn-cafe"
+      ],
+      "citations": {
+        "brooklyn-cafe": [
+          "bkc-4"
+        ]
+      },
+      "review_counts": {
+        "brooklyn-cafe": 4
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "model_fallback": false,
+        "fallback_correct": true,
+        "reason_present": true,
+        "unknowns_surfaced": true
+      }
+    }
+  ]
+}

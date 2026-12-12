@@ -1,0 +1,31 @@
+# Keep the build context small and free of local state and secrets.
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+runs/
+mlruns/
+mlartifacts/
+*.db
+*.db-journal
+*.log
+*.pid
+.env
+.env.*
+.streamlit/secrets.toml
+.git/
+.DS_Store
+.idea/
+.vscode/
+# Not needed at runtime
+tests/
+deck/
+docs/
+Ideation.md
+progress.md
+scripts/
+pytest.ini
+requirements-dev.txt

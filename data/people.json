@@ -1,0 +1,193 @@
+[
+  {
+    "id": "alex",
+    "name": "Alex Rivera",
+    "bio": "New to Brooklyn and looking for weekend plans.",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "interests": [
+      "Walking",
+      "Books"
+    ],
+    "windows": [
+      "Weekend mornings"
+    ]
+  },
+  {
+    "id": "maya",
+    "name": "Maya Chen",
+    "bio": "Usually up for a park walk or a bookstore visit.",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "interests": [
+      "Walking",
+      "Books"
+    ],
+    "windows": [
+      "Weekend mornings"
+    ]
+  },
+  {
+    "id": "jordan",
+    "name": "Jordan Brooks",
+    "bio": "Exploring food markets and galleries around the city.",
+    "boroughs": [
+      "Brooklyn",
+      "Queens"
+    ],
+    "interests": [
+      "Food",
+      "Art"
+    ],
+    "windows": [
+      "Weekend afternoons"
+    ]
+  },
+  {
+    "id": "sam",
+    "name": "Sam Patel",
+    "bio": "Looking for live music and public art.",
+    "boroughs": [
+      "Manhattan",
+      "Bronx"
+    ],
+    "interests": [
+      "Music",
+      "Art"
+    ],
+    "windows": [
+      "Weekday evenings"
+    ]
+  },
+  {
+    "id": "priya",
+    "name": "Priya Nair",
+    "bio": "Café hopper who likes a long Sunday brunch.",
+    "boroughs": [
+      "Brooklyn",
+      "Manhattan"
+    ],
+    "interests": [
+      "Food",
+      "Books"
+    ],
+    "windows": [
+      "Weekend mornings",
+      "Weekend afternoons"
+    ],
+    "budget": 20
+  },
+  {
+    "id": "luis",
+    "name": "Luis Ortega",
+    "bio": "Weekend runner turned slow walker; loves the waterfront.",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "interests": [
+      "Walking",
+      "Music"
+    ],
+    "windows": [
+      "Weekend mornings"
+    ]
+  },
+  {
+    "id": "hana",
+    "name": "Hana Kim",
+    "bio": "Museum member always looking for company on late nights.",
+    "boroughs": [
+      "Manhattan",
+      "Brooklyn"
+    ],
+    "interests": [
+      "Art"
+    ],
+    "windows": [
+      "Weekday evenings"
+    ]
+  },
+  {
+    "id": "dev",
+    "name": "Dev Malhotra",
+    "bio": "New to Queens, keen on night markets.",
+    "boroughs": [
+      "Queens"
+    ],
+    "interests": [
+      "Food",
+      "Music"
+    ],
+    "windows": [
+      "Weekend afternoons",
+      "Weekday evenings"
+    ]
+  },
+  {
+    "id": "grace",
+    "name": "Grace Okafor",
+    "bio": "Book club regular and garden fan.",
+    "boroughs": [
+      "Bronx",
+      "Manhattan"
+    ],
+    "interests": [
+      "Books",
+      "Walking"
+    ],
+    "windows": [
+      "Weekend mornings"
+    ]
+  },
+  {
+    "id": "tom",
+    "name": "Tom Walsh",
+    "bio": "Ferry commuter exploring Staten Island on weekends.",
+    "boroughs": [
+      "Staten Island"
+    ],
+    "interests": [
+      "Walking",
+      "Art"
+    ],
+    "windows": [
+      "Weekend afternoons"
+    ],
+    "schedule_share": false
+  },
+  {
+    "id": "nina",
+    "name": "Nina Rossi",
+    "bio": "Jazz and vinyl, ideally somewhere small.",
+    "boroughs": [
+      "Manhattan",
+      "Brooklyn"
+    ],
+    "interests": [
+      "Music"
+    ],
+    "windows": [
+      "Weekday evenings",
+      "Weekend afternoons"
+    ]
+  },
+  {
+    "id": "omar",
+    "name": "Omar Haddad",
+    "bio": "Sketchbook in hand, happy to wander galleries.",
+    "boroughs": [
+      "Brooklyn",
+      "Queens"
+    ],
+    "interests": [
+      "Art",
+      "Walking"
+    ],
+    "windows": [
+      "Weekend afternoons"
+    ],
+    "discoverable": false
+  }
+]

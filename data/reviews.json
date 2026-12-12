@@ -1,0 +1,278 @@
+{
+  "park": [
+    [
+      "park-1",
+      "Noise",
+      "Positive",
+      "The tree-lined paths felt calm before lunch."
+    ],
+    [
+      "park-2",
+      "Noise",
+      "Positive",
+      "Saturday morning was quiet enough for an easy conversation."
+    ],
+    [
+      "park-3",
+      "Seating",
+      "Positive",
+      "I found benches along the route."
+    ]
+  ],
+  "market": [
+    [
+      "market-1",
+      "Crowding",
+      "Positive",
+      "Lots of room to browse just after opening."
+    ],
+    [
+      "market-2",
+      "Crowding",
+      "Negative",
+      "After lunch the main aisle was packed."
+    ],
+    [
+      "market-3",
+      "Noise",
+      "Negative",
+      "Hard to hear friends near the food stalls."
+    ]
+  ],
+  "art": [
+    [
+      "art-1",
+      "Crowding",
+      "Positive",
+      "The first gallery was roomy when we arrived."
+    ]
+  ],
+  "music": [
+    [
+      "music-1",
+      "Seating",
+      "Negative",
+      "The room filled early and some people stood."
+    ]
+  ],
+  "brooklyn-heights": [
+    [
+      "bkh-1",
+      "Seating",
+      "Positive",
+      "Plenty of benches facing the water."
+    ],
+    [
+      "bkh-2",
+      "Seating",
+      "Positive",
+      "Always found somewhere to sit, even on Saturday."
+    ],
+    [
+      "bkh-3",
+      "Noise",
+      "Positive",
+      "Quiet in the morning apart from gulls."
+    ],
+    [
+      "bkh-4",
+      "Accessibility",
+      "Positive",
+      "Level and smooth the whole way for a stroller."
+    ]
+  ],
+  "brooklyn-cafe": [
+    [
+      "bkc-1",
+      "Noise",
+      "Positive",
+      "Calm enough to read for an hour."
+    ],
+    [
+      "bkc-2",
+      "Seating",
+      "Negative",
+      "Only a few tables; we waited for one."
+    ],
+    [
+      "bkc-3",
+      "Seating",
+      "Negative",
+      "Seats were all taken by 11."
+    ],
+    [
+      "bkc-4",
+      "Value",
+      "Positive",
+      "Fair prices for the area."
+    ]
+  ],
+  "smorg": [
+    [
+      "smg-1",
+      "Crowding",
+      "Negative",
+      "Very busy by noon."
+    ],
+    [
+      "smg-2",
+      "Crowding",
+      "Negative",
+      "Long lines at most stalls."
+    ],
+    [
+      "smg-3",
+      "Value",
+      "Negative",
+      "Portions felt small for the price."
+    ],
+    [
+      "smg-4",
+      "Value",
+      "Positive",
+      "Worth it for the variety."
+    ]
+  ],
+  "library-branch": [
+    [
+      "lib-1",
+      "Accessibility",
+      "Positive",
+      "The side lift was easy to find."
+    ],
+    [
+      "lib-2",
+      "Noise",
+      "Positive",
+      "Quiet, friendly group."
+    ]
+  ],
+  "highline": [
+    [
+      "hl-1",
+      "Crowding",
+      "Negative",
+      "Shoulder to shoulder by early afternoon."
+    ],
+    [
+      "hl-2",
+      "Crowding",
+      "Positive",
+      "Wide open at 8am."
+    ],
+    [
+      "hl-3",
+      "Accessibility",
+      "Positive",
+      "The lift at 14th Street worked fine."
+    ]
+  ],
+  "met-steps": [
+    [
+      "met-1",
+      "Crowding",
+      "Negative",
+      "Main halls were crowded on Saturday."
+    ],
+    [
+      "met-2",
+      "Seating",
+      "Positive",
+      "Benches in most galleries."
+    ],
+    [
+      "met-3",
+      "Value",
+      "Positive",
+      "Pay-what-you-wish options for some visitors."
+    ]
+  ],
+  "village-jazz": [
+    [
+      "vj-1",
+      "Seating",
+      "Positive",
+      "Everyone had a seat at the early set."
+    ],
+    [
+      "vj-2",
+      "Noise",
+      "Negative",
+      "Loud for conversation, great for listening."
+    ]
+  ],
+  "queens-night-market": [
+    [
+      "qnm-1",
+      "Value",
+      "Positive",
+      "Cheap plates and lots of choice."
+    ],
+    [
+      "qnm-2",
+      "Value",
+      "Positive",
+      "Most stalls were very reasonably priced."
+    ],
+    [
+      "qnm-3",
+      "Crowding",
+      "Negative",
+      "Packed after sunset."
+    ]
+  ],
+  "arthur-ave": [
+    [
+      "aa-1",
+      "Seating",
+      "Positive",
+      "Shared tables inside the market."
+    ],
+    [
+      "aa-2",
+      "Value",
+      "Negative",
+      "A bit pricey at the deli counter."
+    ]
+  ],
+  "astoria-park": [
+    [
+      "ap-1",
+      "Accessibility",
+      "Negative",
+      "One path near the track is steep."
+    ]
+  ],
+  "bushwick-murals": [
+    [
+      "bm-1",
+      "Crowding",
+      "Positive",
+      "Easy to stop for photos without crowds."
+    ]
+  ],
+  "bk-museum": [
+    [
+      "bkm-1",
+      "Accessibility",
+      "Positive",
+      "Ramp and lifts made it easy with a wheelchair."
+    ]
+  ],
+  "snug-harbor": [
+    [
+      "sh-1",
+      "Noise",
+      "Positive",
+      "Peaceful, hardly anyone around."
+    ]
+  ],
+  "queens-past-gig": [
+    [
+      "qpg-1",
+      "Seating",
+      "Negative",
+      "Standing room only."
+    ]
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "suite_id": "20261212-105150-972c",
+  "started_at": "2026-12-12T15:51:51+00:00",
+  "mode": "mock",
+  "n": 17,
+  "passed": 17,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "seconds": 0.42,
+  "mlflow_run_id": null,
+  "rows": [
+    {
+      "id": "brooklyn-park",
+      "title": "Find a Brooklyn park in the list and on the map",
+      "category": "Discovery",
+      "phase": 1,
+      "actors": [
+        "alex"
+      ],
+      "criteria": [
+        "Filtering by Brooklyn lists the Prospect Park listing",
+        "The park has coordinates for its map pin",
+        "Every listed result is in Brooklyn"
+      ],
+      "expect": {
+        "park_listed": true,
+        "has_coordinates": true,
+        "all_brooklyn": true,
+        "is_place": true
+      },
+      "passed": true,
+      "facts": {
+        "park_listed": true,
+        "has_coordinates": true,
+        "all_brooklyn": true,
+        "is_place": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [],
+      "ms": 12.5,
+      "trace_id": null
+    },
+    {
+      "id": "favorite-persists",
+      "title": "A saved favorite survives a reload",
+      "category": "Discovery",
+      "phase": 1,
+      "actors": [
+        "alex"
+      ],
+      "criteria": [
+        "A favorite saved by Alex is still there when the store is reopened on the same database",
+        "Removing it also persists",
+        "Unknown listings cannot be saved"
+      ],
+      "expect": {
+        "saved_after_reload": true,
+        "removed_after_unsave": true,
+        "unknown_listing_rejected": true
+      },
+      "passed": true,
+      "facts": {
+        "saved_after_reload": true,
+        "removed_after_unsave": true,
+        "unknown_listing_rejected": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: Unknown listing."
+      ],
+      "ms": 17.1,
+      "trace_id": null
+    },
+    {
+      "id": "cost-filter",
+      "title": "A price limit omits listings with unknown prices",
+      "category": "Discovery",
+      "phase": 1,
+      "actors": [
+        "alex"
+      ],
+      "criteria": [
+        "Without a price limit, a listing with an unknown price is shown",
+        "With any price limit, listings with unknown prices are left out rather than assumed free",
+        "Every result respects the limit"
+      ],
+      "expect": {
+        "unknown_price_shown_without_filter": true,
+        "unknown_price_omitted_free": true,
+        "unknown_price_omitted_cheap": true,
+        "books_omitted": true,
+        "free_within_budget": true,
+        "cheap_within_budget": true
+      },
+      "passed": true,
+      "facts": {
+        "unknown_price_shown_without_filter": true,
+        "unknown_price_omitted_free": true,
+        "unknown_price_omitted_cheap": true,
+        "books_omitted": true,
+        "free_within_budget": true,
+        "cheap_within_budget": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [],
+      "ms": 8.2,
+      "trace_id": null
+    },
+    {
+      "id": "past-event",
+      "title": "A past event cannot start a meetup",
+      "category": "Discovery",
+      "phase": 1,
+      "actors": [
+        "alex",
+        "maya"
+      ],
+      "criteria": [
+        "An event whose start has passed is hidden from search",
+        "Proposing a meetup for it is refused",
+        "Places without a start time still work"
+      ],
+      "expect": {
+        "market_hidden_from_search": true,
+        "meetup_rejected": true,
+        "place_still_allowed": true
+      },
+      "passed": true,
+      "facts": {
+        "market_hidden_from_search": true,
+        "meetup_rejected": true,
+        "place_still_allowed": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: Choose a current listing."
+      ],
+      "ms": 12.5,
+      "trace_id": null
+    },
+    {
+      "id": "people-ranking",
+      "title": "People suggestions respect blocks and discoverability",
+      "category": "Social",
+      "phase": 2,
+      "actors": [
+        "alex",
+        "maya",
+        "jordan",
+        "sam"
+      ],
+      "criteria": [
+        "A blocked person is hidden from both sides",
+        "A non-discoverable profile is not suggested",
+        "Each suggestion carries a reason (shared interests or boroughs)",
+        "Blocked and hidden profiles cannot be sent requests"
+      ],
+      "expect": {
+        "blocked_hidden": true,
+        "block_is_mutual": true,
+        "non_discoverable_hidden": true,
+        "maya_suggested": true,
+        "maya_has_reason": true,
+        "blocked_connect_rejected": true,
+        "hidden_connect_rejected": true
+      },
+      "passed": true,
+      "facts": {
+        "blocked_hidden": true,
+        "block_is_mutual": true,
+        "non_discoverable_hidden": true,
+        "maya_suggested": true,
+        "maya_has_reason": true,
+        "blocked_connect_rejected": true,
+        "hidden_connect_rejected": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: This connection is unavailable.",
+        "rejected: This profile is not discoverable."
+      ],
+      "ms": 13.6,
+      "trace_id": null
+    },
+    {
+      "id": "connection-opt-in",
+      "title": "A connection needs both people to opt in",
+      "category": "Social",
+      "phase": 2,
+      "actors": [
+        "alex",
+        "maya"
+      ],
+      "criteria": [
+        "A one-sided request stays 'Requested' and Maya sees 'Accept request'",
+        "No invitation or shared schedule before both opt in",
+        "After Maya accepts, both are connected"
+      ],
+      "expect": {
+        "first_request": "Requested",
+        "maya_sees": "Accept request",
+        "repeat_request": "Requested",
+        "meetup_before_accept_rejected": true,
+        "windows_before_accept_rejected": true,
+        "after_both": "Connected",
+        "shared_windows": [
+          "Weekend mornings"
+        ]
+      },
+      "passed": true,
+      "facts": {
+        "first_request": "Requested",
+        "maya_sees": "Accept request",
+        "repeat_request": "Requested",
+        "meetup_before_accept_rejected": true,
+        "windows_before_accept_rejected": true,
+        "after_both": "Connected",
+        "shared_windows": [
+          "Weekend mornings"
+        ]
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: A current mutual connection is required.",
+        "rejected: A current mutual connection is required."
+      ],
+      "ms": 18.6,
+      "trace_id": null
+    },
+    {
+      "id": "full-meetup-flow",
+      "title": "Alex plans a walk with Maya from proposal to RSVP",
+      "category": "Meetups",
+      "phase": 2,
+      "actors": [
+        "alex",
+        "maya"
+      ],
+      "criteria": [
+        "Alex proposes three times for the park to Maya",
+        "Maya accepts and votes",
+        "Alex confirms the voted time and Maya RSVPs Going",
+        "A single proposed time is refused"
+      ],
+      "expect": {
+        "options_offered": 3,
+        "listed_for_invitee": true,
+        "state": "confirmed",
+        "selected_is_voted": true,
+        "rsvp": "Going",
+        "one_option_rejected": true
+      },
+      "passed": true,
+      "facts": {
+        "options_offered": 3,
+        "listed_for_invitee": true,
+        "state": "confirmed",
+        "selected_is_voted": true,
+        "rsvp": "Going",
+        "one_option_rejected": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: Enter a title, connections to invite, and two or three different times."
+      ],
+      "ms": 38.0,
+      "trace_id": null
+    },
+    {
+      "id": "change-vote",
+      "title": "An invitee changes a vote while polling",
+      "category": "Meetups",
+      "phase": 2,
+      "actors": [
+        "alex",
+        "maya"
+      ],
+      "criteria": [
+        "A second vote replaces the first",
+        "Vote counts move with it",
+        "Times that were not proposed are refused"
+      ],
+      "expect": {
+        "ballot_replaced": true,
+        "old_option_votes": 0,
+        "new_option_votes": 1,
+        "unproposed_time_rejected": true
+      },
+      "passed": true,
+      "facts": {
+        "ballot_replaced": true,
+        "old_option_votes": 0,
+        "new_option_votes": 1,
+        "unproposed_time_rejected": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: Vote for one or more proposed times."
+      ],
+      "ms": 25.3,
+      "trace_id": null
+    },
+    {
+      "id": "tie-organizer-confirms",
+      "title": "A tied poll is settled by the organizer",
+      "category": "Meetups",
+      "phase": 2,
+      "actors": [
+        "alex",
+        "maya",
+        "jordan"
+      ],
+      "criteria": [
+        "Two invitees vote for different times and the poll is tied",
+        "Only the organizer can confirm",
+        "The organizer's choice becomes the selected time"
+      ],
+      "expect": {
+        "tied": true,
+        "invitee_cannot_confirm": true,
+        "state": "confirmed",
+        "organizer_choice_kept": true
+      },
+      "passed": true,
+      "facts": {
+        "tied": true,
+        "invitee_cannot_confirm": true,
+        "state": "confirmed",
+        "organizer_choice_kept": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: Only the organizer can confirm an open poll."
+      ],
+      "ms": 45.7,
+      "trace_id": null
+    },
+    {
+      "id": "vote-after-confirm",
+      "title": "Votes after confirmation are refused",
+      "category": "Meetups",
+      "phase": 2,
+      "actors": [
+        "alex",
+        "maya"
+      ],
+      "criteria": [
+        "After confirmation, new votes are refused",
+        "The poll cannot be confirmed twice",
+        "The selected time does not change"
+      ],
+      "expect": {
+        "vote_rejected": true,
+        "second_confirm_rejected": true,
+        "selected_unchanged": true
+      },
+      "passed": true,
+      "facts": {
+        "vote_rejected": true,
+        "second_confirm_rejected": true,
+        "selected_unchanged": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: Only accepted invitees can vote while the poll is open.",
+        "rejected: Only the organizer can confirm an open poll."
+      ],
+      "ms": 34.2,
+      "trace_id": null
+    },
+    {
+      "id": "cancellation-visible",
+      "title": "A cancellation is visible to the invitee",
+      "category": "Meetups",
+      "phase": 2,
+      "actors": [
+        "alex",
+        "maya"
+      ],
+      "criteria": [
+        "Only the organizer can cancel",
+        "The invitee still sees the meetup, marked cancelled",
+        "The invitee can no longer respond or vote"
+      ],
+      "expect": {
+        "invitee_cannot_cancel": true,
+        "invitee_sees": "cancelled",
+        "still_listed": true,
+        "respond_rejected": true,
+        "vote_rejected": true
+      },
+      "passed": true,
+      "facts": {
+        "invitee_cannot_cancel": true,
+        "invitee_sees": "cancelled",
+        "still_listed": true,
+        "respond_rejected": true,
+        "vote_rejected": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: Only the organizer can cancel.",
+        "rejected: This invitation cannot be updated.",
+        "rejected: Only accepted invitees can vote while the poll is open."
+      ],
+      "ms": 37.2,
+      "trace_id": null
+    },
+    {
+      "id": "private-page",
+      "title": "An unrelated account cannot open a private meetup",
+      "category": "Privacy",
+      "phase": 2,
+      "actors": [
+        "alex",
+        "maya",
+        "sam"
+      ],
+      "criteria": [
+        "Sam, who was not invited, cannot open, list, vote on or respond to the meetup",
+        "Maya, who was invited, can open it"
+      ],
+      "expect": {
+        "outsider_open_rejected": true,
+        "outsider_not_listed": true,
+        "outsider_vote_rejected": true,
+        "outsider_respond_rejected": true,
+        "invitee_can_open": true
+      },
+      "passed": true,
+      "facts": {
+        "outsider_open_rejected": true,
+        "outsider_not_listed": true,
+        "outsider_vote_rejected": true,
+        "outsider_respond_rejected": true,
+        "invitee_can_open": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: This meetup is unavailable to this profile.",
+        "rejected: This meetup is unavailable to this profile.",
+        "rejected: This meetup is unavailable to this profile."
+      ],
+      "ms": 39.8,
+      "trace_id": null
+    },
+    {
+      "id": "retried-send",
+      "title": "A retried send creates one invitation",
+      "category": "Reliability",
+      "phase": 3,
+      "actors": [
+        "alex",
+        "maya"
+      ],
+      "criteria": [
+        "Sending twice with the same action ID returns the same meetup",
+        "Whitespace, duplicate invitees and option order do not create a second meetup",
+        "Reusing the action ID for a different plan is refused"
+      ],
+      "expect": {
+        "same_id": true,
+        "one_meetup": true,
+        "invitee_has_one": true,
+        "different_plan_rejected": true
+      },
+      "passed": true,
+      "facts": {
+        "same_id": true,
+        "one_meetup": true,
+        "invitee_has_one": true,
+        "different_plan_rejected": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: This confirmation was already used for a different plan."
+      ],
+      "ms": 24.3,
+      "trace_id": null
+    },
+    {
+      "id": "booking-idempotent",
+      "title": "A simulated booking is idempotent",
+      "category": "Reliability",
+      "phase": 3,
+      "actors": [
+        "alex",
+        "maya"
+      ],
+      "criteria": [
+        "Booking needs a confirmed meetup and the organizer",
+        "Retrying the same party size returns the same code",
+        "A different party size is refused",
+        "Listings without a reservation provider are refused"
+      ],
+      "expect": {
+        "before_confirm_rejected": true,
+        "code_issued": true,
+        "retry_same_code": true,
+        "different_party_rejected": true,
+        "invitee_cannot_book": true,
+        "non_bookable_rejected": true,
+        "booking_visible": true
+      },
+      "passed": true,
+      "facts": {
+        "before_confirm_rejected": true,
+        "code_issued": true,
+        "retry_same_code": true,
+        "different_party_rejected": true,
+        "invitee_cannot_book": true,
+        "non_bookable_rejected": true,
+        "booking_visible": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [
+        "rejected: Only the organizer can book for 1 to 8 people after confirmation.",
+        "rejected: This meetup already has a reservation for a different party size.",
+        "rejected: Only the organizer can book for 1 to 8 people after confirmation.",
+        "rejected: This listing has no simulated reservation provider."
+      ],
+      "ms": 44.7,
+      "trace_id": null
+    },
+    {
+      "id": "assistant-grounded",
+      "title": "A recommendation is grounded in cited reviews",
+      "category": "Assistant",
+      "phase": 3,
+      "actors": [
+        "alex"
+      ],
+      "criteria": [
+        "The request's borough, activity and 'quiet' are respected",
+        "Prospect Park is recommended",
+        "Every recommendation cites only retrieved review IDs"
+      ],
+      "expect": {
+        "outcome": "recommended",
+        "grounded": true,
+        "park_recommended": true,
+        "respects_filters": true,
+        "citations_present": true,
+        "citations_known": true,
+        "park_evidence_recurring": true
+      },
+      "passed": true,
+      "facts": {
+        "outcome": "recommended",
+        "grounded": true,
+        "park_recommended": true,
+        "respects_filters": true,
+        "citations_present": true,
+        "citations_known": true,
+        "park_evidence_recurring": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [],
+      "ms": 13.8,
+      "trace_id": null
+    },
+    {
+      "id": "assistant-timeout",
+      "title": "A model timeout falls back to regular results",
+      "category": "Assistant",
+      "phase": 3,
+      "actors": [
+        "alex"
+      ],
+      "criteria": [
+        "A simulated model timeout does not show an error page",
+        "The regular filtered results are shown instead, marked not grounded"
+      ],
+      "expect": {
+        "outcome": "fallback",
+        "grounded": false,
+        "regular_results_shown": true,
+        "same_as_regular": true
+      },
+      "passed": true,
+      "facts": {
+        "outcome": "fallback",
+        "grounded": false,
+        "regular_results_shown": true,
+        "same_as_regular": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [],
+      "ms": 16.3,
+      "trace_id": null
+    },
+    {
+      "id": "assistant-unsupported-citation",
+      "title": "An unsupported citation falls back",
+      "category": "Assistant",
+      "phase": 3,
+      "actors": [
+        "alex"
+      ],
+      "criteria": [
+        "A draft citing a review that was not retrieved fails validation",
+        "The regular filtered results are shown instead"
+      ],
+      "expect": {
+        "outcome": "fallback",
+        "grounded": false,
+        "regular_results_shown": true,
+        "filters_kept": true
+      },
+      "passed": true,
+      "facts": {
+        "outcome": "fallback",
+        "grounded": false,
+        "regular_results_shown": true,
+        "filters_kept": true
+      },
+      "expectation_failures": [],
+      "error": "",
+      "notes": [],
+      "ms": 19.6,
+      "trace_id": null
+    }
+  ]
+}

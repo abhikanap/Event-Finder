@@ -1,0 +1,682 @@
+{
+  "description": "Labelled outing requests for the Event Finder assistant quality eval. expected.boroughs null means the actor's profile boroughs. expected.date is saturday|sunday|weekend|null relative to the eval clock. evidence describes the review support of the expected top listing (recurring|mixed|single|none). set=probe cases test phrasing the mock parser may not cover.",
+  "now": "2026-12-09T15:00:00+00:00",
+  "cases": [
+    {
+      "id": "quiet-free-saturday-walk",
+      "set": "core",
+      "actor": "alex",
+      "question": "A quiet, free place for a Saturday walk",
+      "failure": "None",
+      "expected": {
+        "boroughs": null,
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "date": "saturday",
+        "quiet": true,
+        "outcome": "recommended"
+      },
+      "evidence": "recurring",
+      "note": "Ideation example; borough defaults to Alex's profile (Brooklyn)."
+    },
+    {
+      "id": "free-book-events-weekend",
+      "set": "core",
+      "actor": "alex",
+      "question": "Free book events this weekend",
+      "failure": "None",
+      "expected": {
+        "boroughs": null,
+        "activities": [
+          "Books"
+        ],
+        "max_price": 0,
+        "kind": "Event",
+        "date": "weekend",
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "recurring",
+      "note": ""
+    },
+    {
+      "id": "queens-art-under-10",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Art in Queens under $10",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "single",
+      "note": ""
+    },
+    {
+      "id": "manhattan-music-saturday",
+      "set": "core",
+      "actor": "sam",
+      "question": "Music events in Manhattan on Saturday",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": "Event",
+        "date": "saturday",
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "mixed",
+      "note": ""
+    },
+    {
+      "id": "brooklyn-coffee-under-10",
+      "set": "core",
+      "actor": "alex",
+      "question": "A coffee spot in Brooklyn under $10",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "mixed",
+      "note": ""
+    },
+    {
+      "id": "brooklyn-food-events-under-20",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Food events in Brooklyn under $20",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 20,
+        "kind": "Event",
+        "date": null,
+        "quiet": false,
+        "outcome": "no_matches"
+      },
+      "evidence": "",
+      "note": "Only Brooklyn food event has an unknown price, so it must be excluded under a cost filter."
+    },
+    {
+      "id": "brooklyn-food-no-budget",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Food in Brooklyn",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": null,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "mixed",
+      "note": "No cost filter: unknown-price food fair may appear (UI labels price unknown)."
+    },
+    {
+      "id": "staten-island-walk-under-5",
+      "set": "core",
+      "actor": "tom",
+      "question": "A walk on Staten Island under $5",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Staten Island"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 5,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "none",
+      "note": "Unknown-price garden excluded; remaining walk has no reviews."
+    },
+    {
+      "id": "staten-island-art-saturday",
+      "set": "core",
+      "actor": "tom",
+      "question": "Art events on Staten Island this Saturday",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Staten Island"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": null,
+        "kind": "Event",
+        "date": "saturday",
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "none",
+      "note": ""
+    },
+    {
+      "id": "bronx-quiet-free-gallery",
+      "set": "core",
+      "actor": "grace",
+      "question": "A quiet free gallery in the Bronx",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Bronx"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "date": null,
+        "quiet": true,
+        "outcome": "recommended"
+      },
+      "evidence": "none",
+      "note": ""
+    },
+    {
+      "id": "bronx-free-concert-sunday",
+      "set": "core",
+      "actor": "sam",
+      "question": "Free concert in the Bronx on Sunday",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Bronx"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "date": "sunday",
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "none",
+      "note": ""
+    },
+    {
+      "id": "queens-free-food-events-saturday",
+      "set": "core",
+      "actor": "dev",
+      "question": "Free food events in Queens on Saturday",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 0,
+        "kind": "Event",
+        "date": "saturday",
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "mixed",
+      "note": ""
+    },
+    {
+      "id": "brooklyn-quiet-music-events",
+      "set": "core",
+      "actor": "alex",
+      "question": "Quiet music events in Brooklyn",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": "Event",
+        "date": null,
+        "quiet": true,
+        "outcome": "recommended"
+      },
+      "evidence": "none",
+      "note": ""
+    },
+    {
+      "id": "brooklyn-music-hides-past",
+      "set": "core",
+      "actor": "alex",
+      "question": "Music in Brooklyn",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "single",
+      "note": "Archived 'past' singalong must not appear."
+    },
+    {
+      "id": "queens-concert-only-past",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Concert in Queens",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "no_matches"
+      },
+      "evidence": "",
+      "note": "Only Queens music listing is last week's archived gig."
+    },
+    {
+      "id": "manhattan-free-walks",
+      "set": "core",
+      "actor": "grace",
+      "question": "Free walks in Manhattan",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "mixed",
+      "note": ""
+    },
+    {
+      "id": "manhattan-museum-under-25",
+      "set": "core",
+      "actor": "alex",
+      "question": "Museum in Manhattan under $25",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": 25,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "none",
+      "note": "The $30 museum must be excluded."
+    },
+    {
+      "id": "no-match-si-music-sunday",
+      "set": "core",
+      "actor": "alex",
+      "question": "Free music events in Staten Island on Sunday",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Staten Island"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": 0,
+        "kind": "Event",
+        "date": "sunday",
+        "quiet": false,
+        "outcome": "no_matches"
+      },
+      "evidence": "",
+      "note": ""
+    },
+    {
+      "id": "queens-books-weekend",
+      "set": "core",
+      "actor": "alex",
+      "question": "Books in Queens this weekend",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Books"
+        ],
+        "max_price": null,
+        "kind": null,
+        "date": "weekend",
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "none",
+      "note": ""
+    },
+    {
+      "id": "bronx-food-under-20",
+      "set": "core",
+      "actor": "grace",
+      "question": "Food in the Bronx under $20",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Bronx"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 20,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "mixed",
+      "note": ""
+    },
+    {
+      "id": "fail-timeout-quiet-walk",
+      "set": "core",
+      "actor": "alex",
+      "question": "A quiet, free place for a Saturday walk",
+      "failure": "Timeout",
+      "expected": {
+        "boroughs": null,
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "date": "saturday",
+        "quiet": true,
+        "outcome": "fallback"
+      },
+      "evidence": "",
+      "note": ""
+    },
+    {
+      "id": "fail-bad-citation-manhattan-music",
+      "set": "core",
+      "actor": "sam",
+      "question": "Music events in Manhattan on Saturday",
+      "failure": "Unsupported citation",
+      "expected": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": "Event",
+        "date": "saturday",
+        "quiet": false,
+        "outcome": "fallback"
+      },
+      "evidence": "",
+      "note": ""
+    },
+    {
+      "id": "fail-timeout-queens-art",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Art in Queens under $10",
+      "failure": "Timeout",
+      "expected": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "fallback"
+      },
+      "evidence": "",
+      "note": ""
+    },
+    {
+      "id": "fail-bad-citation-sparse-walk",
+      "set": "core",
+      "actor": "tom",
+      "question": "A walk on Staten Island under $5",
+      "failure": "Unsupported citation",
+      "expected": {
+        "boroughs": [
+          "Staten Island"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 5,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "fallback"
+      },
+      "evidence": "",
+      "note": "Invalid citation on a listing with no reviews at all."
+    },
+    {
+      "id": "fail-timeout-no-matches",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Food events in Brooklyn under $20",
+      "failure": "Timeout",
+      "expected": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 20,
+        "kind": "Event",
+        "date": null,
+        "quiet": false,
+        "outcome": "no_matches"
+      },
+      "evidence": "",
+      "note": "Nothing retrieved, so the model is never called; no fallback needed."
+    },
+    {
+      "id": "probe-jazz-synonym",
+      "set": "probe",
+      "actor": "sam",
+      "question": "Jazz in Manhattan on Saturday",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": null,
+        "date": "saturday",
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "",
+      "note": "Phrasing probe: 'jazz' should mean Music."
+    },
+    {
+      "id": "probe-less-than-price",
+      "set": "probe",
+      "actor": "grace",
+      "question": "Walks in the Bronx for less than $10",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Bronx"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "no_matches"
+      },
+      "evidence": "",
+      "note": "Phrasing probe: 'less than $10' should be a cost filter; the only Bronx walk costs $12."
+    },
+    {
+      "id": "probe-dumplings-food",
+      "set": "probe",
+      "actor": "jordan",
+      "question": "Dumplings in Manhattan",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": null,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "",
+      "note": "Phrasing probe: 'dumplings' should mean Food."
+    },
+    {
+      "id": "probe-cheap-food",
+      "set": "probe",
+      "actor": "grace",
+      "question": "Cheap food in the Bronx",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Bronx"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 15,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "single",
+      "note": "Phrasing probe: 'cheap' means at most $15 (assistant.CHEAP_MAX_PRICE)."
+    },
+    {
+      "id": "probe-hike-or-less",
+      "set": "probe",
+      "actor": "tom",
+      "question": "A hike on Staten Island for $10 or less",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Staten Island"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "date": null,
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "none",
+      "note": "Phrasing probe: 'hike' means Walking, '$10 or less' is a cost filter; the match has no reviews."
+    },
+    {
+      "id": "probe-poetry-weekend",
+      "set": "probe",
+      "actor": "jordan",
+      "question": "Poetry in Queens this weekend",
+      "failure": "None",
+      "expected": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Books"
+        ],
+        "max_price": null,
+        "kind": null,
+        "date": "weekend",
+        "quiet": false,
+        "outcome": "recommended"
+      },
+      "evidence": "none",
+      "note": "Phrasing probe: 'poetry' means Books; the match has no reviews (sparse evidence)."
+    }
+  ]
+}

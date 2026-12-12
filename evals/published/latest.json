@@ -1,0 +1,1519 @@
+{
+  "generated_at": "20261212T155213Z",
+  "eval_clock": "2026-12-09T15:00:00+00:00",
+  "case_count": 31,
+  "llm": {
+    "mode": "mock",
+    "model": "mock"
+  },
+  "limit": null,
+  "thresholds": {
+    "filter_respect": 1.0,
+    "citation_validity": 1.0,
+    "fallback_correct": 1.0,
+    "unknowns_surfaced": 1.0,
+    "retry_idempotent": 1.0
+  },
+  "gate_scope": "all",
+  "metrics": {
+    "filter_respect": {
+      "rate": 1.0,
+      "n": 31,
+      "core": 1.0,
+      "n_core": 25,
+      "probe": 1.0,
+      "n_probe": 6
+    },
+    "citation_validity": {
+      "rate": 1.0,
+      "n": 22,
+      "core": 1.0,
+      "n_core": 17,
+      "probe": 1.0,
+      "n_probe": 5
+    },
+    "fallback_correct": {
+      "rate": 1.0,
+      "n": 31,
+      "core": 1.0,
+      "n_core": 25,
+      "probe": 1.0,
+      "n_probe": 6
+    },
+    "unknowns_surfaced": {
+      "rate": 1.0,
+      "n": 20,
+      "core": 1.0,
+      "n_core": 17,
+      "probe": 1.0,
+      "n_probe": 3
+    },
+    "retry_idempotent": {
+      "rate": 1.0,
+      "n": 2
+    },
+    "outcome_match": {
+      "rate": 1.0,
+      "n": 31,
+      "core": 1.0,
+      "n_core": 25,
+      "probe": 1.0,
+      "n_probe": 6
+    },
+    "parse_match": {
+      "rate": 1.0,
+      "n": 31,
+      "core": 1.0,
+      "n_core": 25,
+      "probe": 1.0,
+      "n_probe": 6
+    },
+    "evidence_coverage": {
+      "rate": 0.5227,
+      "n": 22,
+      "core": 0.5588,
+      "n_core": 17,
+      "probe": 0.4,
+      "n_probe": 5
+    },
+    "assistant_quality": {
+      "rate": 1.0,
+      "n": 31,
+      "core": 1.0,
+      "n_core": 25
+    }
+  },
+  "retry_checks": {
+    "create_meetup_retry": true,
+    "booking_retry": true
+  },
+  "passed": true,
+  "failed_gates": {},
+  "mlflow": {
+    "experiment": "event-finder-evals",
+    "run_id": null
+  },
+  "cases": [
+    {
+      "id": "quiet-free-saturday-walk",
+      "set": "core",
+      "actor": "alex",
+      "question": "A quiet, free place for a Saturday walk",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "brooklyn-heights",
+        "park"
+      ],
+      "citations": {
+        "brooklyn-heights": [
+          "bkh-1",
+          "bkh-2",
+          "bkh-3",
+          "bkh-4"
+        ],
+        "park": [
+          "park-1",
+          "park-2",
+          "park-3"
+        ]
+      },
+      "review_counts": {
+        "brooklyn-heights": 4,
+        "park": 3
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "quiet": true
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "free-book-events-weekend",
+      "set": "core",
+      "actor": "alex",
+      "question": "Free book events this weekend",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "library-branch"
+      ],
+      "citations": {
+        "library-branch": [
+          "lib-1",
+          "lib-2"
+        ]
+      },
+      "review_counts": {
+        "library-branch": 2
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Books"
+        ],
+        "max_price": 0,
+        "kind": "Event",
+        "start": "2026-12-12",
+        "end": "2026-12-13",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "queens-art-under-10",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Art in Queens under $10",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "art"
+      ],
+      "citations": {
+        "art": [
+          "art-1"
+        ]
+      },
+      "review_counts": {
+        "art": 1
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "manhattan-music-saturday",
+      "set": "core",
+      "actor": "sam",
+      "question": "Music events in Manhattan on Saturday",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "village-jazz"
+      ],
+      "citations": {
+        "village-jazz": [
+          "vj-1",
+          "vj-2"
+        ]
+      },
+      "review_counts": {
+        "village-jazz": 2
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": "Event",
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true
+      }
+    },
+    {
+      "id": "brooklyn-coffee-under-10",
+      "set": "core",
+      "actor": "alex",
+      "question": "A coffee spot in Brooklyn under $10",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "brooklyn-cafe"
+      ],
+      "citations": {
+        "brooklyn-cafe": [
+          "bkc-1",
+          "bkc-2",
+          "bkc-3",
+          "bkc-4"
+        ]
+      },
+      "review_counts": {
+        "brooklyn-cafe": 4
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "brooklyn-food-events-under-20",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Food events in Brooklyn under $20",
+      "failure": "None",
+      "mode": "mock",
+      "model": null,
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "no_matches",
+      "expected_outcome": "no_matches",
+      "grounded": true,
+      "listing_ids": [],
+      "citations": {},
+      "review_counts": {},
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 20,
+        "kind": "Event",
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "brooklyn-food-no-budget",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Food in Brooklyn",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "smorg",
+        "brooklyn-cafe"
+      ],
+      "citations": {
+        "smorg": [
+          "smg-1",
+          "smg-2",
+          "smg-3",
+          "smg-4"
+        ],
+        "brooklyn-cafe": [
+          "bkc-1",
+          "bkc-2",
+          "bkc-3",
+          "bkc-4"
+        ]
+      },
+      "review_counts": {
+        "smorg": 4,
+        "brooklyn-cafe": 4
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": null,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true
+      }
+    },
+    {
+      "id": "staten-island-walk-under-5",
+      "set": "core",
+      "actor": "tom",
+      "question": "A walk on Staten Island under $5",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "water"
+      ],
+      "citations": {
+        "water": []
+      },
+      "review_counts": {
+        "water": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Staten Island"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 5,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "staten-island-art-saturday",
+      "set": "core",
+      "actor": "tom",
+      "question": "Art events on Staten Island this Saturday",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "si-arts"
+      ],
+      "citations": {
+        "si-arts": []
+      },
+      "review_counts": {
+        "si-arts": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Staten Island"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": null,
+        "kind": "Event",
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.0,
+        "fallback_correct": true
+      }
+    },
+    {
+      "id": "bronx-quiet-free-gallery",
+      "set": "core",
+      "actor": "grace",
+      "question": "A quiet free gallery in the Bronx",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "bronx-museum"
+      ],
+      "citations": {
+        "bronx-museum": []
+      },
+      "review_counts": {
+        "bronx-museum": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Bronx"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": true
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "bronx-free-concert-sunday",
+      "set": "core",
+      "actor": "sam",
+      "question": "Free concert in the Bronx on Sunday",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "bronx-bandshell"
+      ],
+      "citations": {
+        "bronx-bandshell": []
+      },
+      "review_counts": {
+        "bronx-bandshell": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Bronx"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "start": "2026-12-13",
+        "end": "2026-12-13",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "queens-free-food-events-saturday",
+      "set": "core",
+      "actor": "dev",
+      "question": "Free food events in Queens on Saturday",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "queens-night-market"
+      ],
+      "citations": {
+        "queens-night-market": [
+          "qnm-1",
+          "qnm-2",
+          "qnm-3"
+        ]
+      },
+      "review_counts": {
+        "queens-night-market": 3
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 0,
+        "kind": "Event",
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "brooklyn-quiet-music-events",
+      "set": "core",
+      "actor": "alex",
+      "question": "Quiet music events in Brooklyn",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "greenpoint-records"
+      ],
+      "citations": {
+        "greenpoint-records": []
+      },
+      "review_counts": {
+        "greenpoint-records": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": "Event",
+        "start": null,
+        "end": null,
+        "quiet": true
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.0,
+        "fallback_correct": true
+      }
+    },
+    {
+      "id": "brooklyn-music-hides-past",
+      "set": "core",
+      "actor": "alex",
+      "question": "Music in Brooklyn",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "greenpoint-records",
+        "music"
+      ],
+      "citations": {
+        "greenpoint-records": [],
+        "music": [
+          "music-1"
+        ]
+      },
+      "review_counts": {
+        "greenpoint-records": 0,
+        "music": 1
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.5,
+        "fallback_correct": true
+      }
+    },
+    {
+      "id": "queens-concert-only-past",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Concert in Queens",
+      "failure": "None",
+      "mode": "mock",
+      "model": null,
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "no_matches",
+      "expected_outcome": "no_matches",
+      "grounded": true,
+      "listing_ids": [],
+      "citations": {},
+      "review_counts": {},
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "fallback_correct": true
+      }
+    },
+    {
+      "id": "manhattan-free-walks",
+      "set": "core",
+      "actor": "grace",
+      "question": "Free walks in Manhattan",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "highline"
+      ],
+      "citations": {
+        "highline": [
+          "hl-1",
+          "hl-2",
+          "hl-3"
+        ]
+      },
+      "review_counts": {
+        "highline": 3
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "manhattan-museum-under-25",
+      "set": "core",
+      "actor": "alex",
+      "question": "Museum in Manhattan under $25",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "river"
+      ],
+      "citations": {
+        "river": []
+      },
+      "review_counts": {
+        "river": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": 25,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "no-match-si-music-sunday",
+      "set": "core",
+      "actor": "alex",
+      "question": "Free music events in Staten Island on Sunday",
+      "failure": "None",
+      "mode": "mock",
+      "model": null,
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "no_matches",
+      "expected_outcome": "no_matches",
+      "grounded": true,
+      "listing_ids": [],
+      "citations": {},
+      "review_counts": {},
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Staten Island"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": 0,
+        "kind": "Event",
+        "start": "2026-12-13",
+        "end": "2026-12-13",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "queens-books-weekend",
+      "set": "core",
+      "actor": "alex",
+      "question": "Books in Queens this weekend",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "jackson-heights-books"
+      ],
+      "citations": {
+        "jackson-heights-books": []
+      },
+      "review_counts": {
+        "jackson-heights-books": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Books"
+        ],
+        "max_price": null,
+        "kind": null,
+        "start": "2026-12-12",
+        "end": "2026-12-13",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.0,
+        "fallback_correct": true
+      }
+    },
+    {
+      "id": "bronx-food-under-20",
+      "set": "core",
+      "actor": "grace",
+      "question": "Food in the Bronx under $20",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "arthur-ave"
+      ],
+      "citations": {
+        "arthur-ave": [
+          "aa-1",
+          "aa-2"
+        ]
+      },
+      "review_counts": {
+        "arthur-ave": 2
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Bronx"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 20,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "fail-timeout-quiet-walk",
+      "set": "core",
+      "actor": "alex",
+      "question": "A quiet, free place for a Saturday walk",
+      "failure": "Timeout",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": "TimeoutError: Simulated model timeout",
+      "reasons": {},
+      "outcome": "fallback",
+      "expected_outcome": "fallback",
+      "grounded": false,
+      "listing_ids": [
+        "brooklyn-heights",
+        "park"
+      ],
+      "citations": {},
+      "review_counts": {
+        "brooklyn-heights": 4,
+        "park": 3
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 0,
+        "kind": null,
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "quiet": true
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "fail-bad-citation-manhattan-music",
+      "set": "core",
+      "actor": "sam",
+      "question": "Music events in Manhattan on Saturday",
+      "failure": "Unsupported citation",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": "ValueError: Unsupported evidence: 'village-jazz' cites reviews that are not its own: ['unretrieved-review']",
+      "reasons": {},
+      "outcome": "fallback",
+      "expected_outcome": "fallback",
+      "grounded": false,
+      "listing_ids": [
+        "village-jazz"
+      ],
+      "citations": {},
+      "review_counts": {
+        "village-jazz": 2
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": "Event",
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "fallback_correct": true
+      }
+    },
+    {
+      "id": "fail-timeout-queens-art",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Art in Queens under $10",
+      "failure": "Timeout",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": "TimeoutError: Simulated model timeout",
+      "reasons": {},
+      "outcome": "fallback",
+      "expected_outcome": "fallback",
+      "grounded": false,
+      "listing_ids": [
+        "art"
+      ],
+      "citations": {},
+      "review_counts": {
+        "art": 1
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Art"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "fail-bad-citation-sparse-walk",
+      "set": "core",
+      "actor": "tom",
+      "question": "A walk on Staten Island under $5",
+      "failure": "Unsupported citation",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": "ValueError: Unsupported evidence: 'water' cites reviews that are not its own: ['unretrieved-review']",
+      "reasons": {},
+      "outcome": "fallback",
+      "expected_outcome": "fallback",
+      "grounded": false,
+      "listing_ids": [
+        "water"
+      ],
+      "citations": {},
+      "review_counts": {
+        "water": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Staten Island"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 5,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "fail-timeout-no-matches",
+      "set": "core",
+      "actor": "jordan",
+      "question": "Food events in Brooklyn under $20",
+      "failure": "Timeout",
+      "mode": "mock",
+      "model": null,
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "no_matches",
+      "expected_outcome": "no_matches",
+      "grounded": true,
+      "listing_ids": [],
+      "citations": {},
+      "review_counts": {},
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Brooklyn"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 20,
+        "kind": "Event",
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "probe-jazz-synonym",
+      "set": "probe",
+      "actor": "sam",
+      "question": "Jazz in Manhattan on Saturday",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "village-jazz"
+      ],
+      "citations": {
+        "village-jazz": [
+          "vj-1",
+          "vj-2"
+        ]
+      },
+      "review_counts": {
+        "village-jazz": 2
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Music"
+        ],
+        "max_price": null,
+        "kind": null,
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true
+      }
+    },
+    {
+      "id": "probe-less-than-price",
+      "set": "probe",
+      "actor": "grace",
+      "question": "Walks in the Bronx for less than $10",
+      "failure": "None",
+      "mode": "mock",
+      "model": null,
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "no_matches",
+      "expected_outcome": "no_matches",
+      "grounded": true,
+      "listing_ids": [],
+      "citations": {},
+      "review_counts": {},
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Bronx"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "probe-dumplings-food",
+      "set": "probe",
+      "actor": "jordan",
+      "question": "Dumplings in Manhattan",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "lower-east-food"
+      ],
+      "citations": {
+        "lower-east-food": []
+      },
+      "review_counts": {
+        "lower-east-food": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Manhattan"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": null,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.0,
+        "fallback_correct": true
+      }
+    },
+    {
+      "id": "probe-cheap-food",
+      "set": "probe",
+      "actor": "grace",
+      "question": "Cheap food in the Bronx",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "arthur-ave"
+      ],
+      "citations": {
+        "arthur-ave": [
+          "aa-1",
+          "aa-2"
+        ]
+      },
+      "review_counts": {
+        "arthur-ave": 2
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Bronx"
+        ],
+        "activities": [
+          "Food"
+        ],
+        "max_price": 15,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 1.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "probe-hike-or-less",
+      "set": "probe",
+      "actor": "tom",
+      "question": "A hike on Staten Island for $10 or less",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "water"
+      ],
+      "citations": {
+        "water": []
+      },
+      "review_counts": {
+        "water": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Staten Island"
+        ],
+        "activities": [
+          "Walking"
+        ],
+        "max_price": 10,
+        "kind": null,
+        "start": null,
+        "end": null,
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.0,
+        "fallback_correct": true,
+        "unknowns_surfaced": true
+      }
+    },
+    {
+      "id": "probe-poetry-weekend",
+      "set": "probe",
+      "actor": "jordan",
+      "question": "Poetry in Queens this weekend",
+      "failure": "None",
+      "mode": "mock",
+      "model": "mock",
+      "fallback_reason": null,
+      "reasons": {},
+      "outcome": "recommended",
+      "expected_outcome": "recommended",
+      "grounded": true,
+      "listing_ids": [
+        "jackson-heights-books"
+      ],
+      "citations": {
+        "jackson-heights-books": []
+      },
+      "review_counts": {
+        "jackson-heights-books": 0
+      },
+      "violations": {},
+      "parsed": {
+        "boroughs": [
+          "Queens"
+        ],
+        "activities": [
+          "Books"
+        ],
+        "max_price": null,
+        "kind": null,
+        "start": "2026-12-12",
+        "end": "2026-12-13",
+        "quiet": false
+      },
+      "scores": {
+        "filter_respect": true,
+        "outcome_match": true,
+        "parse_match": true,
+        "citation_validity": true,
+        "evidence_coverage": 0.0,
+        "fallback_correct": true
+      }
+    }
+  ]
+}

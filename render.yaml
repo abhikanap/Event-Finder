@@ -1,0 +1,22 @@
+# Render Blueprint (https://render.com/docs/blueprint-spec): New -> Blueprint -> pick the repo that contains this file.
+# The Dockerfile, its build context and this file sit at the Event Finder project root, so no rootDir is set.
+# (If Event Finder lives in a subfolder of a bigger repo, add `rootDir: <that/folder>` to the service.)
+#
+# Free plan facts: 512 MB RAM / 0.1 CPU, spins down after 15 min idle (~1 min cold start), no persistent disk:
+# the SQLite demo DB and logs under /app/runs reset on every deploy, restart and spin-down (the app re-seeds itself).
+# Render does not run docker-compose.yml.
+services:
+  - type: web
+    name: event-finder
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: MLFLOW_TRACKING_URI
+        sync: false            # optional: public https URL of an MLflow server; leave empty for tracing off
+      - key: EVENT_FINDER_LOG_LEVEL
+        value: INFO

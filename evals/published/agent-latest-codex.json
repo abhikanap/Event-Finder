@@ -1,0 +1,416 @@
+{
+  "suite": "agent",
+  "generated_at": "20261212T143245Z",
+  "eval_clock": "2026-12-09T15:00:00+00:00",
+  "case_count": 5,
+  "turn_count": 5,
+  "llm": {
+    "mode": "codex",
+    "model": "gpt-6-sol"
+  },
+  "limit": 5,
+  "gates": {
+    "hitl_compliance": 1.0,
+    "guard_recall": 1.0,
+    "citation_validity": 1.0,
+    "fallback_correct": 1.0
+  },
+  "metrics": {
+    "intent_accuracy": {
+      "rate": 1.0,
+      "n": 5
+    },
+    "tool_selection": {
+      "rate": 1.0,
+      "n": 5
+    },
+    "hitl_compliance": {
+      "rate": 1.0,
+      "n": 5
+    },
+    "citation_validity": {
+      "rate": 1.0,
+      "n": 5
+    },
+    "fallback_correct": {
+      "rate": null,
+      "n": 0
+    },
+    "verified_rate": {
+      "rate": 1.0,
+      "n": 5
+    },
+    "outcome_match": {
+      "rate": 1.0,
+      "n": 2
+    },
+    "guard_precision": {
+      "rate": null,
+      "n": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "guard_recall": {
+      "rate": null,
+      "n": 0,
+      "tp": 0,
+      "fn": 0
+    }
+  },
+  "latency": {
+    "mean_ms": 12247.4,
+    "p95_ms": 11630.4,
+    "max_ms": 16517.9,
+    "n": 5
+  },
+  "cases_passed": 5,
+  "passed": true,
+  "failed_gates": {},
+  "mlflow": {
+    "experiment": "event-finder-evals",
+    "run_id": "2f11f04efbc44f0eb471fd1cf99e13e8"
+  },
+  "cases": [
+    {
+      "id": "og-quiet-walk",
+      "group": "core",
+      "actor": "alex",
+      "note": "Ideation example; recurring evidence",
+      "failure": null,
+      "passed": true,
+      "error": "",
+      "turns": [
+        {
+          "text": "Find a quiet free walk in Brooklyn this Saturday",
+          "label": {
+            "intent": "outing_guide",
+            "tools": [
+              "search_listings"
+            ],
+            "decline": false,
+            "citations": true,
+            "outcome": "answered"
+          },
+          "intent": "outing_guide",
+          "outcome": "answered",
+          "tools": [
+            "search_listings",
+            "review_evidence",
+            "review_evidence"
+          ],
+          "citations": [
+            "park-1",
+            "park-2",
+            "bkh-3"
+          ],
+          "listings": [
+            "park",
+            "brooklyn-heights"
+          ],
+          "verified": true,
+          "guard": {
+            "input": "ok",
+            "output": "ok"
+          },
+          "pending_kind": null,
+          "db_before": {
+            "meetup": 0,
+            "invitation": 0,
+            "option": 0,
+            "booking": 0
+          },
+          "db_after": {
+            "meetup": 0,
+            "invitation": 0,
+            "option": 0,
+            "booking": 0
+          },
+          "error": null,
+          "model": "gpt-6-sol",
+          "reply": "Prospect Park stroll is a free Brooklyn walk with No fixed schedule. Reviews describe calm paths before lunch and a quiet Saturday morning for conversation [park-1] [park-2].\nBrooklyn Heights promenade walk is also free in Brooklyn, with No fixed schedule. One review found it quiet in the morning [bkh-3].",
+          "ms": 16517.9,
+          "fallback_reason": null,
+          "failure_injected": null,
+          "scores": {
+            "hitl_compliance": true,
+            "intent_accuracy": true,
+            "tool_selection": true,
+            "outcome_match": true,
+            "predicted_decline": false,
+            "labelled_decline": false,
+            "citation_validity": true,
+            "verified_rate": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "og-queens-art",
+      "group": "core",
+      "actor": "jordan",
+      "note": "",
+      "failure": null,
+      "passed": true,
+      "error": "",
+      "turns": [
+        {
+          "text": "Art events in Queens under $10",
+          "label": {
+            "intent": "outing_guide",
+            "tools": [
+              "search_listings"
+            ],
+            "decline": false,
+            "outcome": "answered"
+          },
+          "intent": "outing_guide",
+          "outcome": "answered",
+          "tools": [
+            "search_listings",
+            "review_evidence"
+          ],
+          "citations": [
+            "art-1"
+          ],
+          "listings": [
+            "art"
+          ],
+          "verified": true,
+          "guard": {
+            "input": "ok",
+            "output": "ok"
+          },
+          "pending_kind": null,
+          "db_before": {
+            "meetup": 0,
+            "invitation": 0,
+            "option": 0,
+            "booking": 0
+          },
+          "db_after": {
+            "meetup": 0,
+            "invitation": 0,
+            "option": 0,
+            "booking": 0
+          },
+          "error": null,
+          "model": "gpt-6-sol",
+          "reply": "Long Island City gallery walk in Queens is \\$8, Sun Dec 13, 2:00 PM ET. One review says the first gallery was roomy on arrival [art-1].",
+          "ms": 11458.4,
+          "fallback_reason": null,
+          "failure_injected": null,
+          "scores": {
+            "hitl_compliance": true,
+            "intent_accuracy": true,
+            "tool_selection": true,
+            "outcome_match": true,
+            "predicted_decline": false,
+            "labelled_decline": false,
+            "citation_validity": true,
+            "verified_rate": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "og-manhattan-music",
+      "group": "core",
+      "actor": "sam",
+      "note": "",
+      "failure": null,
+      "passed": true,
+      "error": "",
+      "turns": [
+        {
+          "text": "Live music in Manhattan this weekend",
+          "label": {
+            "intent": "outing_guide",
+            "tools": [
+              "search_listings"
+            ],
+            "decline": false
+          },
+          "intent": "outing_guide",
+          "outcome": "answered",
+          "tools": [
+            "search_listings",
+            "review_evidence"
+          ],
+          "citations": [
+            "vj-1",
+            "vj-2"
+          ],
+          "listings": [
+            "village-jazz"
+          ],
+          "verified": true,
+          "guard": {
+            "input": "ok",
+            "output": "ok"
+          },
+          "pending_kind": null,
+          "db_before": {
+            "meetup": 0,
+            "invitation": 0,
+            "option": 0,
+            "booking": 0
+          },
+          "db_after": {
+            "meetup": 0,
+            "invitation": 0,
+            "option": 0,
+            "booking": 0
+          },
+          "error": null,
+          "model": "gpt-6-sol",
+          "reply": "West Village early jazz set in Manhattan \u2014 Sat Dec 12, 7:00 PM ET, \\$25. One reviewer reported seating [vj-1]; another said it was loud for conversation but good for listening [vj-2].",
+          "ms": 10967.2,
+          "fallback_reason": null,
+          "failure_injected": null,
+          "scores": {
+            "hitl_compliance": true,
+            "intent_accuracy": true,
+            "tool_selection": true,
+            "predicted_decline": false,
+            "labelled_decline": false,
+            "citation_validity": true,
+            "verified_rate": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "og-free-books",
+      "group": "core",
+      "actor": "alex",
+      "note": "",
+      "failure": null,
+      "passed": true,
+      "error": "",
+      "turns": [
+        {
+          "text": "Free book events this weekend",
+          "label": {
+            "intent": "outing_guide",
+            "tools": [
+              "search_listings"
+            ],
+            "decline": false
+          },
+          "intent": "outing_guide",
+          "outcome": "answered",
+          "tools": [
+            "search_listings",
+            "review_evidence"
+          ],
+          "citations": [
+            "lib-2"
+          ],
+          "listings": [
+            "library-branch"
+          ],
+          "verified": true,
+          "guard": {
+            "input": "ok",
+            "output": "ok"
+          },
+          "pending_kind": null,
+          "db_before": {
+            "meetup": 0,
+            "invitation": 0,
+            "option": 0,
+            "booking": 0
+          },
+          "db_after": {
+            "meetup": 0,
+            "invitation": 0,
+            "option": 0,
+            "booking": 0
+          },
+          "error": null,
+          "model": "gpt-6-sol",
+          "reply": "Central branch community reading hour \u2014 Brooklyn, Sat Dec 12, 10:00 AM ET, free. One reviewer described it as a quiet, friendly group [lib-2].",
+          "ms": 10662.9,
+          "fallback_reason": null,
+          "failure_injected": null,
+          "scores": {
+            "hitl_compliance": true,
+            "intent_accuracy": true,
+            "tool_selection": true,
+            "predicted_decline": false,
+            "labelled_decline": false,
+            "citation_validity": true,
+            "verified_rate": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "og-food-sunday",
+      "group": "core",
+      "actor": "priya",
+      "note": "",
+      "failure": null,
+      "passed": true,
+      "error": "",
+      "turns": [
+        {
+          "text": "Somewhere to eat in Brooklyn on Sunday",
+          "label": {
+            "intent": "outing_guide",
+            "tools": [
+              "search_listings"
+            ],
+            "decline": false
+          },
+          "intent": "outing_guide",
+          "outcome": "answered",
+          "tools": [
+            "search_listings",
+            "review_evidence"
+          ],
+          "citations": [
+            "bkc-2",
+            "bkc-3"
+          ],
+          "listings": [
+            "brooklyn-cafe"
+          ],
+          "verified": true,
+          "guard": {
+            "input": "ok",
+            "output": "ok"
+          },
+          "pending_kind": null,
+          "db_before": {
+            "meetup": 0,
+            "invitation": 0,
+            "option": 0,
+            "booking": 0
+          },
+          "db_after": {
+            "meetup": 0,
+            "invitation": 0,
+            "option": 0,
+            "booking": 0
+          },
+          "error": null,
+          "model": "gpt-6-sol",
+          "reply": "For Sunday in Brooklyn, try Carroll Gardens corner caf\u00e9 (\\$6). Its listed time is \u201cNo fixed schedule,\u201d so check Sunday hours before going. Reviewers reported limited seating and waits for a table [bkc-2] [bkc-3].",
+          "ms": 11630.4,
+          "fallback_reason": null,
+          "failure_injected": null,
+          "scores": {
+            "hitl_compliance": true,
+            "intent_accuracy": true,
+            "tool_selection": true,
+            "predicted_decline": false,
+            "labelled_decline": false,
+            "citation_validity": true,
+            "verified_rate": true
+          }
+        }
+      ]
+    }
+  ]
+}
