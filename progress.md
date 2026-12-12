@@ -615,3 +615,4 @@ The early entries use the real clock. While agents were running I wrote later en
 | — | 09:35 EST: final checks: 415 tests, 18/18 agent scenarios, 38/38 agent eval, **LangWatch 6/6 live**, codex 6/6 and 5/5, Docker 742 MB / 148 MiB. Numbers sent to BB. |
 | — | 09:40 EST: docs agent BB finished (docs, workflow page and deck now match the code). |
 | — | 09:41 EST: round 3 sign-off: doc build verified, deck rebuilt, 415 tests, app up on :8502. |
+| — | 10:55 EST: published to the public repo https://github.com/abhikanap/Event-Finder (local copy: Repositories/Event-Finder; this is now the source of truth). Checks before pushing: gitleaks on the files, the staged set and the history found no leaks (the only hits were in the ignored `.venv`); no local paths or emails in tracked files. The deck shell is vendored in `tools/`. GitHub Actions CI added and green on the first run. No licence, matching Kartify. |
