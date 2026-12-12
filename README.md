@@ -246,3 +246,7 @@ LLMOps habits:
   moderation and account deletion.
 - **Single machine.** SQLite and a local MLflow server. A Docker image, compose stack and Render blueprint
   exist (see [DEPLOY.md](DEPLOY.md)), but the SQLite DB on Render free is wiped on every restart.
+
+## License
+
+[MIT](LICENSE). The listings, people and reviews in `data/` are synthetic demo records (see [data/README.md](data/README.md)).
